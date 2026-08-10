@@ -33,9 +33,4 @@ public class AuditLog {
 
     @PrePersist
     void prePersist() { if (timestamp == null) timestamp = LocalDateTime.now(); }
-
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

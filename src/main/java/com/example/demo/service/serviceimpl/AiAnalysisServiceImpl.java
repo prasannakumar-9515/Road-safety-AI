@@ -4,15 +4,17 @@ import com.example.demo.entity.AiAnalysis;
 import com.example.demo.repository.AiAnalysisRepository;
 import com.example.demo.service.AiAnalysisService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class AiAnalysisServiceImpl implements AiAnalysisService {
 
-  AiAnalysisRepository repository;
+    private final AiAnalysisRepository repository;
+
+    public AiAnalysisServiceImpl(AiAnalysisRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public AiAnalysis create(AiAnalysis entity) {

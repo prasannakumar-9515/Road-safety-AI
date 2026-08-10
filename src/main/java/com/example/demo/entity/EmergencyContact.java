@@ -24,9 +24,6 @@ public class EmergencyContact {
     private String phone;
 
     private Integer priority;
+    @Builder.Default
     private Boolean active = true;
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

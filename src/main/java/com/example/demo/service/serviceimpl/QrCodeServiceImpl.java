@@ -4,15 +4,17 @@ import com.example.demo.entity.QrCode;
 import com.example.demo.repository.QrCodeRepository;
 import com.example.demo.service.QrCodeService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class QrCodeServiceImpl implements QrCodeService {
 
-    QrCodeRepository repository;
+    private final QrCodeRepository repository;
+
+    public QrCodeServiceImpl(QrCodeRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public QrCode create(QrCode entity) {

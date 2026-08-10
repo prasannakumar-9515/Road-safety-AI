@@ -25,8 +25,4 @@ public class IncidentAuthority {
     private Integer priority;
     private LocalDateTime notifiedAt;
     private LocalDateTime acceptedAt;
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

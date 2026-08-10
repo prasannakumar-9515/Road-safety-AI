@@ -43,9 +43,4 @@ public class AiAnalysis {
 
     @PrePersist
     void prePersist() { analyzedAt = LocalDateTime.now(); }
-
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

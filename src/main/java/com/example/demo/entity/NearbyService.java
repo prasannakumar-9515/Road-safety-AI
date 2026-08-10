@@ -29,9 +29,4 @@ public class NearbyService {
     private String availabilityStatus;
 
     private java.time.LocalDateTime lastUpdated;
-
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

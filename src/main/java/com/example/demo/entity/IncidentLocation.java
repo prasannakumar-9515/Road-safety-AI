@@ -29,9 +29,4 @@ public class IncidentLocation {
 
     @PrePersist
     void prePersist() { if (capturedAt == null) capturedAt = LocalDateTime.now(); }
-
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

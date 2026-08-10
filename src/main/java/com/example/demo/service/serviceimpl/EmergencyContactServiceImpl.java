@@ -4,15 +4,17 @@ import com.example.demo.entity.EmergencyContact;
 import com.example.demo.repository.EmergencyContactRepository;
 import com.example.demo.service.EmergencyContactService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class EmergencyContactServiceImpl implements EmergencyContactService {
 
-    EmergencyContactRepository repository;
+    private final EmergencyContactRepository repository;
+
+    public EmergencyContactServiceImpl(EmergencyContactRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public EmergencyContact create(EmergencyContact entity) {

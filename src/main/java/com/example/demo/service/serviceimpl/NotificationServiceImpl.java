@@ -4,15 +4,17 @@ import com.example.demo.entity.Notification;
 import com.example.demo.repository.NotificationRepository;
 import com.example.demo.service.NotificationService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class NotificationServiceImpl implements NotificationService {
 
-     NotificationRepository repository;
+    private final NotificationRepository repository;
+
+    public NotificationServiceImpl(NotificationRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public Notification create(Notification entity) {

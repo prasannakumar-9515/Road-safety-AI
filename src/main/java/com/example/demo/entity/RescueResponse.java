@@ -31,8 +31,4 @@ public class RescueResponse {
     private LocalDateTime arrivedAt;
     private LocalDateTime completedAt;
     private Integer etaMinutes;
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

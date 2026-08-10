@@ -4,15 +4,17 @@ import com.example.demo.entity.NearbyService;
 import com.example.demo.repository.NearbyServiceRepository;
 import com.example.demo.service.NearbyServiceService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class NearbyServiceServiceImpl implements NearbyServiceService {
 
- NearbyServiceRepository repository;
+    private final NearbyServiceRepository repository;
+
+    public NearbyServiceServiceImpl(NearbyServiceRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public NearbyService create(NearbyService entity) {

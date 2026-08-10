@@ -4,15 +4,17 @@ import com.example.demo.entity.Authority;
 import com.example.demo.repository.AuthorityRepository;
 import com.example.demo.service.AuthorityService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class AuthorityServiceImpl implements AuthorityService {
 
-    AuthorityRepository repository;
+    private final AuthorityRepository repository;
+
+    public AuthorityServiceImpl(AuthorityRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public Authority create(Authority entity) {

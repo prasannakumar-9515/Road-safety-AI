@@ -45,9 +45,4 @@ public class Incident {
 
     @PreUpdate
     void preUpdate() { updatedAt = LocalDateTime.now(); }
-
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

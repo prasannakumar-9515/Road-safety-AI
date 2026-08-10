@@ -34,8 +34,4 @@ public class MaskedCommunication {
 
     private LocalDateTime startedAt;
     private LocalDateTime endedAt;
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

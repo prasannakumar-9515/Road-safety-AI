@@ -17,9 +17,6 @@ public class IncidentType {
     private String description;
 
     private Integer priority;
+    @Builder.Default
     private Boolean active = true;
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

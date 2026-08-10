@@ -4,15 +4,17 @@ import com.example.demo.entity.MaskedCommunication;
 import com.example.demo.repository.MaskedCommunicationRepository;
 import com.example.demo.service.MaskedCommunicationService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class MaskedCommunicationServiceImpl implements MaskedCommunicationService {
 
-  MaskedCommunicationRepository repository;
+    private final MaskedCommunicationRepository repository;
+
+    public MaskedCommunicationServiceImpl(MaskedCommunicationRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public MaskedCommunication create(MaskedCommunication entity) {

@@ -1,46 +1,57 @@
 package com.example.demo.controller;
 
-import com.example.demo.entity.Vehicle;
+import com.example.demo.dto.VehicleRequest;
+import com.example.demo.dto.VehicleResponse;
 import com.example.demo.service.VehicleService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/vehicles")
-@RequiredArgsConstructor
 public class VehicleController {
 
-   VehicleService service;
+    private final VehicleService service;
 
-    @PostMapping
-    public ResponseEntity<Vehicle> create(@Valid @RequestBody Vehicle entity) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(entity));
+    public VehicleController(VehicleService service) {
+        this.service = service;
     }
 
-    @GetMapping("/<built-in function id>")
-    public ResponseEntity<Vehicle> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(service.getById(id));
+    @PostMapping
+    public ResponseEntity<VehicleResponse> registerVehicle(Authentication authentication,
+                                                            @Valid @RequestBody VehicleRequest request) {
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(service.registerVehicle(authentication.getName(), request));
     }
 
     @GetMapping
-    public ResponseEntity<List<Vehicle>> getAll() {
-        return ResponseEntity.ok(service.getAll());
+    public ResponseEntity<List<VehicleResponse>> getMyVehicles(Authentication authentication) {
+        return ResponseEntity.ok(service.getMyVehicles(authentication.getName()));
     }
 
-    @PutMapping("/<built-in function id>")
-    public ResponseEntity<Vehicle> update(@PathVariable Long id,
-                                         @Valid @RequestBody Vehicle entity) {
-        return ResponseEntity.ok(service.update(id, entity));
+    @GetMapping("/{id}")
+    public ResponseEntity<VehicleResponse> getVehicleById(Authentication authentication,
+                                                           @PathVariable Long id) {
+        return ResponseEntity.ok(service.getVehicleById(authentication.getName(), id));
     }
 
-    @DeleteMapping("/<built-in function id>")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        service.delete(id);
+    @PutMapping("/{id}")
+    public ResponseEntity<VehicleResponse> updateVehicle(Authentication authentication,
+                                                          @PathVariable Long id,
+                                                          @Valid @RequestBody VehicleRequest request) {
+        return ResponseEntity.ok(service.updateVehicle(authentication.getName(), id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteVehicle(Authentication authentication,
+                                              @PathVariable Long id) {
+
+        service.deleteVehicle(authentication.getName(), id);
         return ResponseEntity.noContent().build();
     }
 }

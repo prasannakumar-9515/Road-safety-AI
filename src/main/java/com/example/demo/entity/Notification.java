@@ -35,8 +35,4 @@ public class Notification {
     private LocalDateTime sentAt;
     private LocalDateTime deliveredAt;
     private LocalDateTime readAt;
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

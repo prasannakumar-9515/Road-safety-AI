@@ -33,9 +33,4 @@ public class Vehicle {
 
     @PrePersist
     void prePersist() { createdAt = LocalDateTime.now(); }
-
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }

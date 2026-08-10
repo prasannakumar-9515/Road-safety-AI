@@ -4,15 +4,17 @@ import com.example.demo.entity.RescueResponse;
 import com.example.demo.repository.RescueResponseRepository;
 import com.example.demo.service.RescueResponseService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class RescueResponseServiceImpl implements RescueResponseService {
 
-   RescueResponseRepository repository;
+    private final RescueResponseRepository repository;
+
+    public RescueResponseServiceImpl(RescueResponseRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public RescueResponse create(RescueResponse entity) {

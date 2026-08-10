@@ -4,15 +4,17 @@ import com.example.demo.entity.AuditLog;
 import com.example.demo.repository.AuditLogRepository;
 import com.example.demo.service.AuditLogService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class AuditLogServiceImpl implements AuditLogService {
 
-   AuditLogRepository repository;
+    private final AuditLogRepository repository;
+
+    public AuditLogServiceImpl(AuditLogRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public AuditLog create(AuditLog entity) {

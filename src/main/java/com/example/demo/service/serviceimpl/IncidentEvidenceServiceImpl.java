@@ -4,15 +4,17 @@ import com.example.demo.entity.IncidentEvidence;
 import com.example.demo.repository.IncidentEvidenceRepository;
 import com.example.demo.service.IncidentEvidenceService;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class IncidentEvidenceServiceImpl implements IncidentEvidenceService {
 
-     IncidentEvidenceRepository repository;
+    private final IncidentEvidenceRepository repository;
+
+    public IncidentEvidenceServiceImpl(IncidentEvidenceRepository repository) {
+        this.repository = repository;
+    }
 
     @Override
     public IncidentEvidence create(IncidentEvidence entity) {

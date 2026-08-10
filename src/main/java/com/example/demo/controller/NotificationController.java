@@ -3,7 +3,6 @@ package com.example.demo.controller;
 import com.example.demo.entity.Notification;
 import com.example.demo.service.NotificationService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,17 +11,20 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/notifications")
-@RequiredArgsConstructor
 public class NotificationController {
 
-     NotificationService service;
+    private final NotificationService service;
+
+    public NotificationController(NotificationService service) {
+        this.service = service;
+    }
 
     @PostMapping
     public ResponseEntity<Notification> create(@Valid @RequestBody Notification entity) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(entity));
     }
 
-    @GetMapping("/<built-in function id>")
+    @GetMapping("/{id}")
     public ResponseEntity<Notification> getById(@PathVariable Long id) {
         return ResponseEntity.ok(service.getById(id));
     }
@@ -32,13 +34,13 @@ public class NotificationController {
         return ResponseEntity.ok(service.getAll());
     }
 
-    @PutMapping("/<built-in function id>")
+    @PutMapping("/{id}")
     public ResponseEntity<Notification> update(@PathVariable Long id,
                                          @Valid @RequestBody Notification entity) {
         return ResponseEntity.ok(service.update(id, entity));
     }
 
-    @DeleteMapping("/<built-in function id>")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();

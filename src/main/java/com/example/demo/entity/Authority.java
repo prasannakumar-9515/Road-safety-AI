@@ -31,10 +31,6 @@ public class Authority {
     @Column(length=30)
     private String availabilityStatus;
 
+    @Builder.Default
     private Boolean active = true;
-
-	public void setId(Long id2) {
-		// TODO Auto-generated method stub
-		
-	}
 }
