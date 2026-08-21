@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency Assessment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#ffb599",
+                      "tertiary-container": "#521800",
+                      "primary": "#031636",
+                      "on-secondary-fixed": "#410002",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed": "#071b3b",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "outline-variant": "#c5c6cf",
+                      "surface-dim": "#d2d9f4",
+                      "on-tertiary-fixed": "#370e00",
+                      "on-tertiary-fixed-variant": "#7f2b00",
+                      "on-primary-fixed-variant": "#364669",
+                      "primary-fixed-dim": "#b6c6f0",
+                      "tertiary": "#300b00",
+                      "surface": "#faf8ff",
+                      "secondary": "#bb0112",
+                      "on-secondary-fixed-variant": "#93000b",
+                      "surface-container": "#eaedff",
+                      "surface-tint": "#4e5e82",
+                      "primary-container": "#1a2b4c",
+                      "background": "#faf8ff",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#131b2e",
+                      "secondary-fixed": "#ffdad6",
+                      "surface-container-highest": "#dae2fd",
+                      "on-secondary-container": "#fffbff",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#44474e",
+                      "secondary-container": "#e02928",
+                      "outline": "#75777f",
+                      "secondary-fixed-dim": "#ffb4ab",
+                      "primary-fixed": "#d8e2ff",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#e2e7ff",
+                      "on-primary-container": "#8293ba",
+                      "inverse-on-surface": "#eef0ff",
+                      "surface-variant": "#dae2fd",
+                      "on-tertiary-container": "#f9621a",
+                      "inverse-surface": "#283044",
+                      "on-surface": "#131b2e",
+                      "tertiary-fixed": "#ffdbce",
+                      "surface-bright": "#faf8ff",
+                      "inverse-primary": "#b6c6f0",
+                      "surface-container-low": "#f2f3ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1rem",
+                      "emergency-button-height": "72px",
+                      "touch-target-min": "48px",
+                      "stack-sm": "0.5rem",
+                      "margin-page": "1.25rem",
+                      "stack-md": "1rem",
+                      "stack-lg": "1.5rem"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "emergency-callout": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "emergency-callout": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col justify-center items-center">
+<div class="w-full max-w-[600px] bg-background min-h-screen flex flex-col relative shadow-2xl overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary font-headline-md text-headline-md docked full-width top-0 border-b border-outline-variant flat no shadows transition-colors duration-200 flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto z-10 shrink-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Safety Guardian</span>
+</div>
+<div class="flex items-center">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A small circular user profile photo showing a person in a safety vest. Professional, authoritative, clean lighting, white background. Corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu-ROQ9Ase0dSbB04S7HgHFAsOM9e50poYbPqHbKE5JnpMn0UpsKTwCCR152xkXcTVTPcQCAga3krJ_jpAq6tInyZRybyBb0nJ3-Hv94O52y4-hZoUNSI6Yk-02-dRdc6VHBhPMywbZhXvwl6_6S4PiPNjbbhHGD_DRD-eAnlaMtYecwaB8PluwYsEBvAqru6XU66_5KKH4v6OhFJTNTtHIwlUYg3JXPoi7uN856kfRowPkLQT_7sM"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col px-margin-page py-stack-lg gap-stack-lg overflow-y-auto pb-[100px]">
+<!-- Header Section -->
+<div class="flex flex-col gap-stack-sm text-center items-center pt-stack-sm">
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Emergency Assessment</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">AI Analysis Complete</p>
+</div>
+<!-- Severity Badge -->
+<div class="bg-error text-on-error rounded-xl p-stack-md flex flex-col items-center justify-center gap-2 shadow-lg relative overflow-hidden">
+<div class="absolute inset-0 pulse-ring bg-error opacity-50 rounded-xl" style="z-index: 0;"></div>
+<div class="relative z-10 flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-4xl" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h2 class="font-emergency-callout text-emergency-callout">[!] CRITICAL</h2>
+<p class="font-headline-md text-headline-md opacity-90">Severity Score: 92 / 100</p>
+</div>
+</div>
+<!-- Incident Details -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md flex flex-col gap-stack-md shadow-sm">
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Incident Type</h3>
+<p class="font-headline-md text-headline-md text-on-surface">Multi-Vehicle Road Accident</p>
+</div>
+<div class="h-[1px] bg-outline-variant w-full"></div>
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">AI Visual Summary</h3>
+<div class="flex items-start gap-3 bg-surface-container-low p-3 rounded-md">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="memory">memory</span>
+<p class="font-body-md text-body-md text-on-surface italic">"Multiple vehicles appear to be involved. Possible fire detected in the primary collision zone. Immediate multi-agency response advised."</p>
+</div>
+</div>
+</div>
+<!-- Recommended Response -->
+<div class="flex flex-col gap-stack-sm mt-stack-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recommended Response</h3>
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-primary-container text-on-primary-container rounded-lg p-3 flex flex-col items-center justify-center gap-2 text-center border border-primary-fixed h-[100px] shadow-sm">
+<span class="material-symbols-outlined text-3xl" data-icon="local_police" style="font-variation-settings: 'FILL' 1;">local_police</span>
+<span class="font-label-sm text-label-sm">Police</span>
+</div>
+<div class="bg-error-container text-on-error-container rounded-lg p-3 flex flex-col items-center justify-center gap-2 text-center border border-secondary-fixed h-[100px] shadow-sm">
+<span class="material-symbols-outlined text-3xl" data-icon="ambulance" style="font-variation-settings: 'FILL' 1;">ambulance</span>
+<span class="font-label-sm text-label-sm">Ambulance</span>
+</div>
+<div class="bg-error-container text-on-error-container rounded-lg p-3 flex flex-col items-center justify-center gap-2 text-center border border-secondary-fixed h-[100px] shadow-sm">
+<span class="material-symbols-outlined text-3xl" data-icon="fire_truck" style="font-variation-settings: 'FILL' 1;">fire_truck</span>
+<span class="font-label-sm text-label-sm">Fire &amp; Rescue</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Actions -->
+<div class="absolute bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant p-margin-page pb-[32px] flex flex-col gap-stack-sm z-20 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<button class="w-full h-emergency-button-height bg-primary text-on-primary rounded-xl font-headline-lg text-headline-lg flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+                FIND NEARBY SERVICES
+            </button>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center opacity-70 mt-2">
+                AI Assessment is an estimate. Always prioritize human judgment and official protocols.
+            </p>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,196 @@
+﻿
+frontend\roadsafety-app\src\api\aiAn
+alysisApi.ts:31:        const 
+response = await client.post<AiAnaly
+sisResponse>(`/api/ai-analysis/emerg
+ency/${emergencyId}`);
+frontend\roadsafety-app\src\api\aiAn
+alysisApi.ts:36:        const 
+response = await client.get<AiAnalys
+isResponse>(`/api/ai-analysis/emerge
+ncy/${emergencyId}`);
+frontend\roadsafety-app\src\api\auth
+Api.ts:22:        const response = 
+await client.post<AuthResponse>('/ap
+i/auth/login', data);
+frontend\roadsafety-app\src\api\auth
+Api.ts:27:        const response = 
+await client.post<AuthResponse>('/ap
+i/auth/register', data);
+frontend\roadsafety-app\src\api\auth
+orityApi.ts:48:        const 
+response = await client.get<Authorit
+yEmergencySummaryResponse[]>('/api/a
+uthority/inbox');
+frontend\roadsafety-app\src\api\auth
+orityApi.ts:53:        const 
+response = await client.get<Authorit
+yEmergencyDetailResponse>(`/api/auth
+ority/emergencies/${emergencyId}`);
+frontend\roadsafety-app\src\api\auth
+orityApi.ts:58:        const 
+response = await client.post<RescueR
+esponse>(`/api/authority/emergencies
+/${emergencyId}/accept`);
+frontend\roadsafety-app\src\api\auth
+orityApi.ts:63:        await client.
+post(`/api/authority/emergencies/${e
+mergencyId}/reject`, data);
+frontend\roadsafety-app\src\api\auth
+orityApi.ts:67:        const 
+response = await 
+client.post<RescueResponse>(
+frontend\roadsafety-app\src\api\auth
+orityApi.ts:75:        const 
+response = await 
+client.patch<RescueResponse>(
+frontend\roadsafety-app\src\api\emer
+gencyApi.ts:14:        const 
+response = await client.post<Emergen
+cy>('/api/emergencies', data);
+frontend\roadsafety-app\src\api\emer
+gencyApi.ts:19:        const 
+response = await client.get<Emergenc
+y[]>('/api/emergencies');
+frontend\roadsafety-app\src\api\emer
+gencyApi.ts:24:        const 
+response = await client.get<Emergenc
+y>(`/api/emergencies/${id}`);
+frontend\roadsafety-app\src\api\emer
+gencyApi.ts:29:        const 
+response = await client.put<Emergenc
+y>(`/api/emergencies/${id}/status`, 
+{ status });
+frontend\roadsafety-app\src\api\emer
+gencyApi.ts:34:        const 
+response = await client.get<Incident
+Type[]>('/api/incident-types');
+frontend\roadsafety-app\src\api\emer
+gencyContactApi.ts:6:        const 
+response = await client.get<Emergenc
+yContact[]>('/api/emergency-contacts
+');
+frontend\roadsafety-app\src\api\emer
+gencyContactApi.ts:11:        const 
+response = await client.get<Emergenc
+yContact>(`/api/emergency-contacts/$
+{id}`);
+frontend\roadsafety-app\src\api\emer
+gencyContactApi.ts:16:        const 
+response = await client.post<Emergen
+cyContact>('/api/emergency-contacts'
+, data);
+frontend\roadsafety-app\src\api\emer
+gencyContactApi.ts:21:        const 
+response = await client.put<Emergenc
+yContact>(`/api/emergency-contacts/$
+{id}`, data);
+frontend\roadsafety-app\src\api\emer
+gencyContactApi.ts:26:        await 
+client.delete(`/api/emergency-contac
+ts/${id}`);
+frontend\roadsafety-app\src\api\evid
+enceApi.ts:21:        const 
+response = await 
+client.post<EvidenceResponseData>(
+frontend\roadsafety-app\src\api\evid
+enceApi.ts:34:        const 
+response = await client.get<Evidence
+ResponseData[]>(`/api/evidence/${eme
+rgencyId}`);
+frontend\roadsafety-app\src\api\loca
+tionApi.ts:30:        const 
+response = await client.post<Emergen
+cyLocationResponseData>(`/api/emerge
+ncies/${emergencyId}/location`, 
+data);
+frontend\roadsafety-app\src\api\loca
+tionApi.ts:35:        const 
+response = await client.get<Emergenc
+yLocationResponseData>(`/api/emergen
+cies/${emergencyId}/location`);
+frontend\roadsafety-app\src\api\loca
+tionApi.ts:41:        const 
+response = await client.get<Emergenc
+yNearbyAuthoritiesResponseData>(
+frontend\roadsafety-app\src\api\noti
+ficationApi.ts:33:        const 
+response = await client.post<DeviceT
+okenData>('/api/device-tokens', 
+data);
+frontend\roadsafety-app\src\api\noti
+ficationApi.ts:38:        await clie
+nt.delete(`/api/device-tokens/${id}`
+);
+frontend\roadsafety-app\src\api\noti
+ficationApi.ts:42:        const 
+response = await client.post<Emergen
+cyNotificationSendResponseData>(
+frontend\roadsafety-app\src\api\noti
+ficationApi.ts:49:        const 
+response = await client.get<Notifica
+tion[]>(`/api/emergencies/${emergenc
+yId}/notifications`);
+frontend\roadsafety-app\src\api\noti
+ficationApi.ts:54:        const 
+response = await client.patch<Notifi
+cation>(`/api/notifications/${notifi
+cationId}/read`);
+frontend\roadsafety-app\src\api\prof
+ileApi.ts:14:        const response 
+= await client.get<User>('/api/users
+/profile');
+frontend\roadsafety-app\src\api\prof
+ileApi.ts:19:        const response 
+= await client.put<User>('/api/users
+/profile', data);
+frontend\roadsafety-app\src\api\resp
+onderApi.ts:15:        const 
+response = await client.get<RescueRe
+sponse[]>('/api/rescue-responses');
+frontend\roadsafety-app\src\api\resp
+onderApi.ts:20:        const 
+response = await client.patch<Rescue
+Response>(`/api/responses/${response
+Id}/location`, data);
+frontend\roadsafety-app\src\api\resp
+onderApi.ts:25:        const 
+response = await client.patch<Rescue
+Response>(`/api/responses/${response
+Id}/eta`, data);
+frontend\roadsafety-app\src\api\resp
+onderApi.ts:31:        const 
+original = await client.get<RescueRe
+sponse>(`/api/rescue-responses/${res
+ponseId}`);
+frontend\roadsafety-app\src\api\resp
+onderApi.ts:37:        const 
+response = await client.put<RescueRe
+sponse>(`/api/rescue-responses/${res
+ponseId}`, rescueObject);
+frontend\roadsafety-app\src\api\trac
+kingApi.ts:20:        const 
+response = await client.get<Emergenc
+yTrackingResponseData>(`/api/trackin
+g/emergencies/${emergencyId}`);
+frontend\roadsafety-app\src\api\vehi
+cleApi.ts:6:        const response 
+= await client.get<Vehicle[]>('/api/
+vehicles');
+frontend\roadsafety-app\src\api\vehi
+cleApi.ts:11:        const response 
+= await client.get<Vehicle>(`/api/ve
+hicles/${id}`);
+frontend\roadsafety-app\src\api\vehi
+cleApi.ts:16:        const response 
+= await client.post<Vehicle>('/api/v
+ehicles', data);
+frontend\roadsafety-app\src\api\vehi
+cleApi.ts:21:        const response 
+= await client.put<Vehicle>(`/api/ve
+hicles/${id}`, data);
+frontend\roadsafety-app\src\api\vehi
+cleApi.ts:26:        await client.de
+lete(`/api/vehicles/${id}`);
+
+

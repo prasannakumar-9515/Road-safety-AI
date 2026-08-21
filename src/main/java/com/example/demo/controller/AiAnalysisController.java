@@ -1,48 +1,49 @@
 package com.example.demo.controller;
 
-import com.example.demo.entity.AiAnalysis;
+import com.example.demo.dto.AiAnalysisResponse;
 import com.example.demo.service.AiAnalysisService;
-import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/ai-analysis")
 public class AiAnalysisController {
 
-    private final AiAnalysisService service;
+    private final AiAnalysisService aiAnalysisService;
 
-    public AiAnalysisController(AiAnalysisService service) {
-        this.service = service;
+    public AiAnalysisController(AiAnalysisService aiAnalysisService) {
+        this.aiAnalysisService = aiAnalysisService;
     }
 
-    @PostMapping
-    public ResponseEntity<AiAnalysis> create(@Valid @RequestBody AiAnalysis entity) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(entity));
+    /**
+     * Run AI analysis on all evidence for the given emergency.
+     */
+    @PostMapping("/emergency/{emergencyId}")
+    public ResponseEntity<AiAnalysisResponse> analyzeEmergency(
+            Authentication authentication,
+            @PathVariable Long emergencyId) {
+
+        AiAnalysisResponse response = aiAnalysisService.analyzeEmergency(
+                authentication.getName(),
+                emergencyId);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<AiAnalysis> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(service.getById(id));
-    }
+    /**
+     * Get the latest completed AI analysis for the given emergency.
+     */
+    @GetMapping("/emergency/{emergencyId}")
+    public ResponseEntity<AiAnalysisResponse> getAnalysis(
+            Authentication authentication,
+            @PathVariable Long emergencyId) {
 
-    @GetMapping
-    public ResponseEntity<List<AiAnalysis>> getAll() {
-        return ResponseEntity.ok(service.getAll());
-    }
+        AiAnalysisResponse response = aiAnalysisService.getAnalysisByEmergencyId(
+                authentication.getName(),
+                emergencyId);
 
-    @PutMapping("/{id}")
-    public ResponseEntity<AiAnalysis> update(@PathVariable Long id,
-                                         @Valid @RequestBody AiAnalysis entity) {
-        return ResponseEntity.ok(service.update(id, entity));
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        service.delete(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(response);
     }
 }

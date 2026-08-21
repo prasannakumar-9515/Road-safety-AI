@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Safety Guardian - QR Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#410002",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#f9621a",
+                        "primary-container": "#1a2b4c",
+                        "on-surface": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "on-primary-fixed-variant": "#364669",
+                        "surface": "#faf8ff",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-tint": "#4e5e82",
+                        "surface-container-highest": "#dae2fd",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdad6",
+                        "on-primary-fixed": "#071b3b",
+                        "on-secondary": "#ffffff",
+                        "background": "#faf8ff",
+                        "tertiary-container": "#521800",
+                        "surface-container-low": "#f2f3ff",
+                        "inverse-surface": "#283044",
+                        "on-surface-variant": "#44474e",
+                        "primary-fixed-dim": "#b6c6f0",
+                        "primary-fixed": "#d8e2ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary-container": "#8293ba",
+                        "on-background": "#131b2e",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eef0ff",
+                        "tertiary": "#300b00",
+                        "outline": "#75777f",
+                        "primary": "#031636",
+                        "surface-bright": "#faf8ff",
+                        "on-secondary-fixed-variant": "#93000b",
+                        "outline-variant": "#c5c6cf",
+                        "secondary-container": "#e02928",
+                        "secondary": "#bb0112",
+                        "on-tertiary-fixed-variant": "#7f2b00",
+                        "tertiary-fixed-dim": "#ffb599",
+                        "surface-variant": "#dae2fd",
+                        "inverse-primary": "#b6c6f0",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "on-tertiary-fixed": "#370e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1rem",
+                        "margin-page": "1.25rem",
+                        "stack-md": "1rem",
+                        "stack-lg": "1.5rem",
+                        "touch-target-min": "48px",
+                        "emergency-button-height": "72px",
+                        "stack-sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "emergency-callout": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "emergency-callout": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .scanner-frame {
+            box-shadow: 0 0 0 9999px rgba(3, 22, 54, 0.85); /* primary color tint for overlay */
+        }
+        .scanner-corner {
+            width: 40px;
+            height: 40px;
+            position: absolute;
+            border-color: #ffffff;
+            border-style: solid;
+        }
+        .corner-tl { top: -2px; left: -2px; border-width: 4px 0 0 4px; border-top-left-radius: 12px; }
+        .corner-tr { top: -2px; right: -2px; border-width: 4px 4px 0 0; border-top-right-radius: 12px; }
+        .corner-bl { bottom: -2px; left: -2px; border-width: 0 0 4px 4px; border-bottom-left-radius: 12px; }
+        .corner-br { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; border-bottom-right-radius: 12px; }
+        
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: #d8e2ff; /* primary-fixed */
+            box-shadow: 0 0 8px 2px rgba(216, 226, 255, 0.5);
+            position: absolute;
+            top: 0;
+            animation: scan 2.5s infinite linear;
+        }
+
+        @keyframes scan {
+            0% { top: 5%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 95%; opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-primary text-on-primary min-h-screen flex flex-col font-body-md overflow-hidden antialiased">
+<!-- Top Navigation (Customized for Camera View) -->
+<header class="flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto z-50 absolute top-0 left-0 right-0 pt-4">
+<button aria-label="Cancel" class="h-12 w-12 flex items-center justify-center rounded-full bg-surface/20 backdrop-blur-md text-on-primary hover:bg-surface/30 transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-primary drop-shadow-md">Scan QR Code</h1>
+<button aria-label="Toggle Flash" class="h-12 w-12 flex items-center justify-center rounded-full bg-surface/20 backdrop-blur-md text-on-primary hover:bg-surface/30 transition-colors" id="flash-toggle">
+<span class="material-symbols-outlined" data-icon="flashlight_on" id="flash-icon">flashlight_on</span>
+</button>
+</header>
+<!-- Camera Viewport (Simulated) -->
+<main class="flex-grow relative w-full h-full flex flex-col max-w-[600px] mx-auto">
+<!-- Simulated Camera Feed Background -->
+<div class="absolute inset-0 bg-cover bg-center z-0" data-alt="A slightly blurred first-person view of a vehicle's dashboard or side panel outdoors during daytime, simulating a smartphone camera feed before focusing on a QR code. High contrast lighting, concrete ground visible." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBZPfFERWnKKGzHmPgwmJlUknqa2JAKWxQnTu9kNr0yBWqnqxOIVXusUCFbFqNg45eypLExaUdQzecE02LQ4g-UMvUpxSGsL6EGtkv828DjH7oGbiykOpkJv5pacdf-UOjthapypvw1Puq1zK1LQBVNIWC2rg6tAi3kCsdqP2rMAzlIDPYYZt7EHnWwN6AmsyloGavTVwfZ7f1650jRDkHR7bdx8iw518Fh_u6dxrFwS6pXx4a31sma')"></div>
+<!-- Scanner Overlay -->
+<div class="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
+<!-- Step Indicator -->
+<div class="absolute top-24 left-0 right-0 flex justify-center px-margin-page">
+<div class="bg-surface/90 backdrop-blur-sm text-primary px-4 py-2 rounded-full font-label-lg text-label-lg shadow-lg border border-outline-variant flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[12px]">1</span>
+                    Vehicle Identification
+                </div>
+</div>
+<!-- Target Area -->
+<div class="relative w-64 h-64 sm:w-72 sm:h-72 mt-12 scanner-frame rounded-xl border border-white/20">
+<!-- Corners -->
+<div class="scanner-corner corner-tl"></div>
+<div class="scanner-corner corner-tr"></div>
+<div class="scanner-corner corner-bl"></div>
+<div class="scanner-corner corner-br"></div>
+<!-- Animated Scan Line -->
+<div class="scan-line"></div>
+</div>
+<!-- Instruction Text -->
+<div class="mt-8 px-margin-page text-center max-w-sm">
+<p class="font-headline-md text-headline-md text-on-primary drop-shadow-md mb-2">Align the vehicle QR inside the frame</p>
+<p class="font-body-md text-body-md text-on-primary/80 drop-shadow">Scanning happens automatically</p>
+</div>
+</div>
+<!-- Bottom Actions (Fallback) -->
+<div class="absolute bottom-0 left-0 right-0 p-margin-page pb-8 z-20 bg-gradient-to-t from-primary/90 to-transparent pt-12 flex justify-center pointer-events-auto">
+<button class="w-full max-w-sm bg-surface text-primary h-touch-target-min rounded-lg font-label-lg text-label-lg shadow-lg hover:bg-surface-container transition-colors duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="keyboard">keyboard</span>
+                Enter Vehicle Number Manually
+            </button>
+</div>
+</main>
+<script>
+        // Simple flash toggle interaction
+        const flashBtn = document.getElementById('flash-toggle');
+        const flashIcon = document.getElementById('flash-icon');
+        let flashActive = false;
+
+        flashBtn.addEventListener('click', () => {
+            flashActive = !flashActive;
+            if (flashActive) {
+                flashIcon.textContent = 'flashlight_off';
+                flashIcon.setAttribute('data-icon', 'flashlight_off');
+                flashBtn.classList.add('bg-primary-fixed', 'text-on-primary-fixed');
+                flashBtn.classList.remove('bg-surface/20', 'text-on-primary');
+            } else {
+                flashIcon.textContent = 'flashlight_on';
+                flashIcon.setAttribute('data-icon', 'flashlight_on');
+                flashBtn.classList.remove('bg-primary-fixed', 'text-on-primary-fixed');
+                flashBtn.classList.add('bg-surface/20', 'text-on-primary');
+            }
+        });
+    </script>
+</body></html>

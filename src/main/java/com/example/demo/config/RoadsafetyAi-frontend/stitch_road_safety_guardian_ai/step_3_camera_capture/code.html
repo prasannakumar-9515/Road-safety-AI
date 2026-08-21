@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Accident Evidence Capture - Road Safety Guardian AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-highest": "#dae2fd",
+                        "on-primary-fixed": "#071b3b",
+                        "on-tertiary-fixed-variant": "#7f2b00",
+                        "surface-container-low": "#f2f3ff",
+                        "primary-fixed-dim": "#b6c6f0",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#b6c6f0",
+                        "secondary-fixed": "#ffdad6",
+                        "outline-variant": "#c5c6cf",
+                        "on-surface-variant": "#44474e",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-container-high": "#e2e7ff",
+                        "inverse-surface": "#283044",
+                        "on-tertiary-fixed": "#370e00",
+                        "outline": "#75777f",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#d8e2ff",
+                        "on-secondary-fixed": "#410002",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#faf8ff",
+                        "tertiary-fixed-dim": "#ffb599",
+                        "on-error-container": "#93000a",
+                        "on-background": "#131b2e",
+                        "on-secondary-container": "#fffbff",
+                        "primary": "#031636",
+                        "surface-dim": "#d2d9f4",
+                        "tertiary-container": "#521800",
+                        "surface-container": "#eaedff",
+                        "on-error": "#ffffff",
+                        "surface": "#faf8ff",
+                        "surface-tint": "#4e5e82",
+                        "tertiary": "#300b00",
+                        "on-tertiary-container": "#f9621a",
+                        "on-secondary-fixed-variant": "#93000b",
+                        "secondary": "#bb0112",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1a2b4c",
+                        "secondary-container": "#e02928",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-primary-fixed-variant": "#364669",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#8293ba",
+                        "on-surface": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#faf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-page": "1.25rem",
+                        "stack-lg": "1.5rem",
+                        "gutter": "1rem",
+                        "stack-sm": "0.5rem",
+                        "touch-target-min": "48px",
+                        "stack-md": "1rem",
+                        "emergency-button-height": "72px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "emergency-callout": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "emergency-callout": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Hide scrollbars for the full-screen camera view */
+        body, html {
+            overflow: hidden;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+        }
+        
+        /* Camera viewfinder simulation */
+        .camera-feed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            /* Using a placeholder background to simulate camera feed if image fails */
+            background-color: #1a1a2e;
+        }
+
+        /* Semi-transparent overlays */
+        .overlay-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 1.25rem;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+            z-index: 10;
+        }
+
+        .overlay-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 1.25rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .shutter-btn {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background-color: white;
+            border: 4px solid rgba(255,255,255,0.3);
+            background-clip: padding-box;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.1s ease;
+        }
+        
+        .shutter-btn:active {
+            transform: scale(0.95);
+        }
+
+        .icon-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Stepper styles */
+        .stepper-container {
+            width: 100%;
+            display: flex;
+            gap: 4px;
+            margin-bottom: 1.5rem;
+        }
+        .step {
+            height: 4px;
+            flex: 1;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 2px;
+        }
+        .step.active {
+            background-color: white;
+        }
+        .step.completed {
+            background-color: #22c55e; /* Success Green */
+        }
+    </style>
+</head>
+<body class="antialiased text-on-surface select-none">
+<!-- Simulated Camera Feed -->
+<div class="camera-feed bg-cover bg-center" data-alt="A POV shot from a mobile phone camera showing a crumpled car fender after a minor accident on a city street. The lighting is overcast daylight. The focus is slightly on the damaged area, indicating an evidence gathering context. The image has a realistic, utilitarian documentary style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcJ083_srjYPGhlW9pmr_Z02WkrGgNbBXhhZ-kA_-pgeb1ZdPorTCTCszqtm4a2X6PeQa47HQM3ctY34GAC-njpD1Fdhtrz7aP4mq876M2jFEcbai-ZQU5yYeKd5h-in8OwU5Mshd3RAV2cWWBOQn3-vhtTb6VLdllM8Z2aTjeE8IJPAhrAPGZZ9Dr_ek_0I_l-SR5ZLq8amuEtTY_-5C-op3sby23PnIMAjMO_F95oMYZ4VxjHV6F')"></div>
+<!-- Top Overlay (Controls & Stepper) -->
+<div class="overlay-top">
+<!-- 5-Step Reporting Flow Stepper -->
+<div class="stepper-container">
+<div class="step completed"></div>
+<div class="step completed"></div>
+<div class="step active"></div>
+<div class="step"></div>
+<div class="step"></div>
+</div>
+<div class="flex justify-between items-center mt-4">
+<button aria-label="Close camera" class="icon-btn">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<div class="bg-black/50 backdrop-blur-sm rounded-full px-4 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-white text-sm" data-icon="info">info</span>
+<span class="font-label-lg text-label-lg text-white">Capture accident scene clearly</span>
+</div>
+<button aria-label="Toggle flash" class="icon-btn">
+<span class="material-symbols-outlined" data-icon="flash_off">flash_off</span>
+</button>
+</div>
+</div>
+<!-- Bottom Overlay (Shutter & Gallery) -->
+<div class="overlay-bottom">
+<!-- Framing Guide Hint -->
+<div class="mb-8 font-label-lg text-label-lg text-white/80 bg-black/40 px-3 py-1 rounded-md backdrop-blur-sm">
+            Ensure license plates are visible
+        </div>
+<div class="flex justify-between items-center w-full px-4">
+<!-- Gallery Thumbnail -->
+<button aria-label="View gallery" class="w-12 h-12 rounded-lg overflow-hidden border-2 border-white/50 relative shadow-md">
+<div class="w-full h-full bg-cover bg-center" data-alt="A small, blurry thumbnail showing a previously taken photo of a dented car door. The image is dark and moody, typical of a quick snapshot." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHFktgLGJEJ838KT18Abgzb7w6pjQGxvRvd7KHt-QT1EP3u944iLcV4iq6B4EVAoUPmx11tKtI1kLgWZYHWfZ_38JnX_5l9SS9__CyuJzapSZfkX9GK9WyZCLptHuc_ZekDboQycf1UwyR_h_t-zIPh7qTGX7mhkTAQ_h0Cu8pnZvx4-JXXbiKhX3YpZ5GMogBe0Kwg1XPB1RNLcGL4iBAGFttPuMxvxQQx9FMwzxZ21-h30QGxQNq')"></div>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<span class="font-label-sm text-label-sm text-white font-bold">2</span>
+</div>
+</button>
+<!-- Shutter Button -->
+<button aria-label="Take photo" class="shutter-btn"></button>
+<!-- Switch Camera -->
+<button aria-label="Switch camera" class="icon-btn">
+<span class="material-symbols-outlined" data-icon="cameraswitch">cameraswitch</span>
+</button>
+</div>
+</div>
+<script>
+        // Simple interactions for visual feedback
+        document.querySelectorAll('.icon-btn, .shutter-btn').forEach(btn => {
+            btn.addEventListener('touchstart', function() {
+                this.style.opacity = '0.7';
+            });
+            btn.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+            // For mouse interaction testing
+            btn.addEventListener('mousedown', function() {
+                this.style.opacity = '0.7';
+            });
+            btn.addEventListener('mouseup', function() {
+                this.style.opacity = '1';
+            });
+        });
+    </script>
+</body></html>

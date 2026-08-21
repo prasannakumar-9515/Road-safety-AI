@@ -1,48 +1,54 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.EmergencyNotificationSendResponse;
 import com.example.demo.entity.Notification;
-import com.example.demo.service.NotificationService;
-import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
+import com.example.demo.service.EmergencyNotificationService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/notifications")
+@RequestMapping("/api")
 public class NotificationController {
 
-    private final NotificationService service;
+    private final EmergencyNotificationService notificationService;
 
-    public NotificationController(NotificationService service) {
-        this.service = service;
+    public NotificationController(EmergencyNotificationService notificationService) {
+        this.notificationService = notificationService;
     }
 
-    @PostMapping
-    public ResponseEntity<Notification> create(@Valid @RequestBody Notification entity) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(entity));
+    @PostMapping("/emergencies/{emergencyId}/notifications/send")
+    public ResponseEntity<EmergencyNotificationSendResponse> sendNotifications(
+            Authentication authentication,
+            @PathVariable Long emergencyId) {
+
+        EmergencyNotificationSendResponse response = notificationService.sendEmergencyNotifications(
+                authentication.getName(),
+                emergencyId);
+        return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Notification> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(service.getById(id));
+    @GetMapping("/emergencies/{emergencyId}/notifications")
+    public ResponseEntity<List<Notification>> getNotificationsByEmergency(
+            Authentication authentication,
+            @PathVariable Long emergencyId) {
+
+        List<Notification> notifications = notificationService.getNotificationsByEmergency(
+                authentication.getName(),
+                emergencyId);
+        return ResponseEntity.ok(notifications);
     }
 
-    @GetMapping
-    public ResponseEntity<List<Notification>> getAll() {
-        return ResponseEntity.ok(service.getAll());
-    }
+    @PatchMapping("/notifications/{notificationId}/read")
+    public ResponseEntity<Notification> markAsRead(
+            Authentication authentication,
+            @PathVariable Long notificationId) {
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Notification> update(@PathVariable Long id,
-                                         @Valid @RequestBody Notification entity) {
-        return ResponseEntity.ok(service.update(id, entity));
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        service.delete(id);
-        return ResponseEntity.noContent().build();
+        Notification notification = notificationService.markAsRead(
+                authentication.getName(),
+                notificationId);
+        return ResponseEntity.ok(notification);
     }
 }

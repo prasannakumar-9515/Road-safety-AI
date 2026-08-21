@@ -5,6 +5,7 @@ import com.example.demo.service.EmergencyContactService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,29 +21,38 @@ public class EmergencyContactController {
     }
 
     @PostMapping
-    public ResponseEntity<EmergencyContact> create(@Valid @RequestBody EmergencyContact entity) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(entity));
+    public ResponseEntity<EmergencyContact> create(
+            Authentication authentication,
+            @Valid @RequestBody EmergencyContact entity) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(authentication.getName(), entity));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<EmergencyContact> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(service.getById(id));
+    public ResponseEntity<EmergencyContact> getById(
+            Authentication authentication,
+            @PathVariable Long id) {
+        return ResponseEntity.ok(service.getById(authentication.getName(), id));
     }
 
     @GetMapping
-    public ResponseEntity<List<EmergencyContact>> getAll() {
-        return ResponseEntity.ok(service.getAll());
+    public ResponseEntity<List<EmergencyContact>> getAll(
+            Authentication authentication) {
+        return ResponseEntity.ok(service.getAll(authentication.getName()));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<EmergencyContact> update(@PathVariable Long id,
-                                         @Valid @RequestBody EmergencyContact entity) {
-        return ResponseEntity.ok(service.update(id, entity));
+    public ResponseEntity<EmergencyContact> update(
+            Authentication authentication,
+            @PathVariable Long id,
+            @Valid @RequestBody EmergencyContact entity) {
+        return ResponseEntity.ok(service.update(authentication.getName(), id, entity));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        service.delete(id);
+    public ResponseEntity<Void> delete(
+            Authentication authentication,
+            @PathVariable Long id) {
+        service.delete(authentication.getName(), id);
         return ResponseEntity.noContent().build();
     }
 }

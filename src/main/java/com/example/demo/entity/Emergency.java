@@ -36,6 +36,12 @@ public class Emergency {
 
     private Double longitude;
 
+    @Column(name = "formatted_address", length = 500)
+    private String formattedAddress;
+
+    @Column(name = "location_captured_at")
+    private LocalDateTime locationCapturedAt;
+
     @Column(nullable = false, length = 30)
     private String status;
 

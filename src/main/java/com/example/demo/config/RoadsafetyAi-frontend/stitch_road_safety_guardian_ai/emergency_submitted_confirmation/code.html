@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency Submitted</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#410002",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#f9621a",
+                      "primary-container": "#1a2b4c",
+                      "on-surface": "#131b2e",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb4ab",
+                      "on-primary-fixed-variant": "#364669",
+                      "surface": "#faf8ff",
+                      "surface-container-high": "#e2e7ff",
+                      "surface-tint": "#4e5e82",
+                      "surface-container-highest": "#dae2fd",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#ffdad6",
+                      "on-primary-fixed": "#071b3b",
+                      "on-secondary": "#ffffff",
+                      "background": "#faf8ff",
+                      "tertiary-container": "#521800",
+                      "surface-container-low": "#f2f3ff",
+                      "inverse-surface": "#283044",
+                      "on-surface-variant": "#44474e",
+                      "primary-fixed-dim": "#b6c6f0",
+                      "primary-fixed": "#d8e2ff",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#ffdbce",
+                      "surface-dim": "#d2d9f4",
+                      "on-primary-container": "#8293ba",
+                      "on-background": "#131b2e",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#eef0ff",
+                      "tertiary": "#300b00",
+                      "outline": "#75777f",
+                      "primary": "#031636",
+                      "surface-bright": "#faf8ff",
+                      "on-secondary-fixed-variant": "#93000b",
+                      "outline-variant": "#c5c6cf",
+                      "secondary-container": "#e02928",
+                      "secondary": "#bb0112",
+                      "on-tertiary-fixed-variant": "#7f2b00",
+                      "tertiary-fixed-dim": "#ffb599",
+                      "surface-variant": "#dae2fd",
+                      "inverse-primary": "#b6c6f0",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#eaedff",
+                      "on-tertiary-fixed": "#370e00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1rem",
+                      "margin-page": "1.25rem",
+                      "stack-md": "1rem",
+                      "stack-lg": "1.5rem",
+                      "touch-target-min": "48px",
+                      "emergency-button-height": "72px",
+                      "stack-sm": "0.5rem"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "emergency-callout": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "emergency-callout": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+            100% { transform: scale(0.9); opacity: 1; }
+        }
+        .progress-bar-fill {
+            animation: fill-progress 3s ease-in-out forwards;
+        }
+        @keyframes fill-progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden relative">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto z-10 transition-colors duration-200">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant hover:bg-surface-container transition-colors duration-200">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Safety Guardian</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow w-full max-w-[600px] mx-auto flex flex-col items-center justify-start px-margin-page py-stack-lg relative pb-[80px]">
+<!-- Status Indicator -->
+<div class="flex flex-col items-center mt-8 mb-stack-lg">
+<div class="relative w-24 h-24 flex items-center justify-center mb-4">
+<div class="absolute inset-0 rounded-full bg-primary-fixed-dim opacity-30 pulse-ring"></div>
+<div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center z-10 shadow-lg">
+<span class="material-symbols-outlined text-on-primary text-[32px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-primary text-center">EMERGENCY SUBMITTED</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-center mt-2 max-w-sm">Help is being dispatched. Stay on this screen.</p>
+</div>
+<!-- Details Card -->
+<div class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm mb-stack-lg">
+<div class="flex justify-between items-center mb-4 pb-4 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline" data-icon="tag">tag</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Incident ID</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary font-mono">#994-A2B</span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="my_location">my_location</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1">Location Captured</div>
+<div class="font-body-md text-body-md text-on-surface">40.7128° N, 74.0060° W</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Accuracy: ±5 meters</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="photo_library">photo_library</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1">Evidence Attached</div>
+<div class="font-body-md text-body-md text-on-surface">2 Photos, 1 Audio Clip</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Encrypted &amp; Secured</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Analysis Transition -->
+<div class="w-full bg-surface-container rounded-xl p-5 border border-primary-fixed-dim relative overflow-hidden">
+<div class="flex items-center gap-3 mb-3 z-10 relative">
+<span class="material-symbols-outlined text-primary animate-spin" data-icon="memory">memory</span>
+<h3 class="font-label-lg text-label-lg text-primary">Initiating AI Emergency Analysis...</h3>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden z-10 relative">
+<div class="h-full bg-primary progress-bar-fill rounded-full"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-3 z-10 relative">Assessing severity and pre-briefing responders.</p>
+<!-- Decorative background elements -->
+<div class="absolute right-[-20px] top-[-20px] w-24 h-24 bg-primary-fixed rounded-full opacity-20 blur-xl"></div>
+</div>
+</main>
+<!-- Navigation shell suppressed due to linear/transactional intent of confirmation screen -->
+<script>
+        // Simulate progress bar and redirect logic for the demo
+        setTimeout(() => {
+            const loadingText = document.querySelector('h3.font-label-lg');
+            if(loadingText) {
+                loadingText.textContent = "Analysis Complete. Transitioning...";
+            }
+        }, 2800);
+    </script>
+</body></html>

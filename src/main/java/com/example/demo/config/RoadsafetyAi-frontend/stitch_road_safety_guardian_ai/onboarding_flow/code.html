@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Onboarding - Safety Guardian</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#410002",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#f9621a",
+                        "primary-container": "#1a2b4c",
+                        "on-surface": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "on-primary-fixed-variant": "#364669",
+                        "surface": "#faf8ff",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-tint": "#4e5e82",
+                        "surface-container-highest": "#dae2fd",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdad6",
+                        "on-primary-fixed": "#071b3b",
+                        "on-secondary": "#ffffff",
+                        "background": "#faf8ff",
+                        "tertiary-container": "#521800",
+                        "surface-container-low": "#f2f3ff",
+                        "inverse-surface": "#283044",
+                        "on-surface-variant": "#44474e",
+                        "primary-fixed-dim": "#b6c6f0",
+                        "primary-fixed": "#d8e2ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary-container": "#8293ba",
+                        "on-background": "#131b2e",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eef0ff",
+                        "tertiary": "#300b00",
+                        "outline": "#75777f",
+                        "primary": "#031636",
+                        "surface-bright": "#faf8ff",
+                        "on-secondary-fixed-variant": "#93000b",
+                        "outline-variant": "#c5c6cf",
+                        "secondary-container": "#e02928",
+                        "secondary": "#bb0112",
+                        "on-tertiary-fixed-variant": "#7f2b00",
+                        "tertiary-fixed-dim": "#ffb599",
+                        "surface-variant": "#dae2fd",
+                        "inverse-primary": "#b6c6f0",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "on-tertiary-fixed": "#370e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1rem",
+                        "margin-page": "1.25rem",
+                        "stack-md": "1rem",
+                        "stack-lg": "1.5rem",
+                        "touch-target-min": "48px",
+                        "emergency-button-height": "72px",
+                        "stack-sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "emergency-callout": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "emergency-callout": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .slide-enter {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        .slide-enter-active {
+            transform: translateX(0);
+            opacity: 1;
+            transition: all 0.3s ease-out;
+        }
+        .slide-exit {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        .slide-exit-active {
+            transform: translateX(-100%);
+            opacity: 0;
+            transition: all 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center font-body-md overflow-hidden relative">
+<!-- Note: TopAppBar and BottomNavBar are suppressed as this is a linear Onboarding flow. -->
+<main class="w-full max-w-[600px] h-[100dvh] flex flex-col relative bg-surface" id="onboarding-container">
+<!-- Skip Button Layer -->
+<div class="absolute top-0 right-0 z-50 p-margin-page w-full flex justify-end">
+<button class="h-touch-target-min px-4 font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center" id="skip-btn">
+                Skip
+            </button>
+</div>
+<!-- Carousel Container -->
+<div class="flex-1 relative w-full h-full overflow-hidden" id="carousel">
+<!-- Slide 1: REPORT QUICKLY -->
+<div class="slide absolute inset-0 flex flex-col w-full h-full transition-transform duration-300 transform translate-x-0 z-10" data-index="0">
+<div class="flex-1 flex items-center justify-center p-margin-page pt-20">
+<div class="w-full h-full max-h-[400px] rounded-xl overflow-hidden shadow-lg border border-outline-variant bg-surface-container-lowest relative">
+<img class="absolute inset-0 w-full h-full object-cover opacity-90" data-alt="A modern, high-tech civilian app interface showing a simplified vehicle identification screen. A glowing minimalist outline of a car in a light mode UI setting. The dominant colors are crisp whites, subtle grays, and accents of primary navy blue (#031636). The mood is urgent but controlled and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm3uHkv7qNOj1NKin1VcTF_8C78z4VgeaPdkZgm6H5-FVUbz7AhRoqtQK9W-faYd58ct6X5yRE2a-nHLpaxruKbRPThOw59FfMqIaMIG9tANsHFrm0iaLNbOe3zNWnJZmQm5s8xkuZ7PauUB4Bo84yU7-ERtcwkfMOomWZACwcUn7Ydd5DqLTyI-wKbUH9riPNBY6kr9GxNmWA-vpbZ7rlh_3_1iYjO3VatBajv9mMa02k69_Hu2rQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<!-- Decorative UI element overlay -->
+<div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-surface rounded-full shadow-lg border border-outline-variant px-6 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary font-bold" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-label-lg text-label-lg text-on-surface">Report Hazard</span>
+</div>
+</div>
+</div>
+<div class="h-1/3 flex flex-col px-margin-page pb-24 items-center text-center">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-stack-md">REPORT QUICKLY</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[400px]">Identify the vehicle and report a road emergency in seconds.</p>
+</div>
+</div>
+<!-- Slide 2: AI-POWERED ASSESSMENT -->
+<div class="slide absolute inset-0 flex flex-col w-full h-full transition-transform duration-300 transform translate-x-full z-0" data-index="1">
+<div class="flex-1 flex items-center justify-center p-margin-page pt-20">
+<div class="w-full h-full max-h-[400px] rounded-xl overflow-hidden shadow-lg border border-outline-variant bg-surface-container-lowest relative">
+<img class="absolute inset-0 w-full h-full object-cover opacity-90" data-alt="A sophisticated dashboard visualization representing AI analysis. Clean light mode UI with glowing data points, connecting lines, and a shield icon. The palette uses pristine whites (#faf8ff), primary navy blue (#031636), and subtle warning red accents (#bb0112). It conveys intelligence, safety, and rapid assessment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYcZ3epS0h_iVu7azJkx8B9XAYPmSFgvx7tWm-tymD8ZKwg_y3OVjG-NXnyE5rHw_yzg4-qWosqhHaW7wH7RzX6lEUbOdtUp8w2dbdzlmyX0psZjIURovmctKZHbO4hGOY5ycoCPB4PTKtShFHMDuAioC-uYQUmeRFK3Efrb4QnJK_sEiGHd76bxQ2f5TG_7t4k3BgTrrFQMbotuh-otY9OLTA9P2Dur3cqFTjj9Ijd_djfPglgaaT"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<!-- Decorative UI element overlay -->
+<div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-surface rounded-full shadow-lg border border-outline-variant px-6 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary font-bold" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-lg text-label-lg text-on-surface">AI Analyzing...</span>
+</div>
+</div>
+</div>
+<div class="h-1/3 flex flex-col px-margin-page pb-24 items-center text-center">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-stack-md">AI-POWERED ASSESSMENT</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[400px]">AI analyzes available evidence to support severity assessment and emergency-response recommendations.</p>
+</div>
+</div>
+<!-- Slide 3: TRACK THE RESPONSE -->
+<div class="slide absolute inset-0 flex flex-col w-full h-full transition-transform duration-300 transform translate-x-full z-0" data-index="2">
+<div class="flex-1 flex items-center justify-center p-margin-page pt-20">
+<div class="w-full h-full max-h-[400px] rounded-xl overflow-hidden shadow-lg border border-outline-variant bg-surface-container-lowest relative">
+<img class="absolute inset-0 w-full h-full object-cover opacity-90" data-alt="A clean, minimalist map interface in light mode showing a route with a responder vehicle approaching an incident. The map uses subtle grays and whites. A prominent pulsing pin in primary navy blue marks the location. The aesthetic is modern, dependable, and functional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoQp9gdMmtNEAcqV6LbLUpxAB_zn1HXOoMHBOv26G49p2dmP07X_NHSgzwunw-gXes-i9ZC6ZOPx5WyUHdHvngG70JNFK136NzLQxTBrPrEqXfVQByD25hzAU3XnFX8VSq5ArLU5SQlardJxHldFkS4pefNH4yMeFTIbHijQxtCHcCT5JtJW3BVeGpPe2vdG50_iApjcgjdRFvB8-H-TO624Y9LeVwcikxBuKKKFQzGOg5Rf6-EbI8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<!-- Decorative UI element overlay -->
+<div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-surface rounded-full shadow-lg border border-outline-variant px-6 py-3 flex items-center gap-3 w-[250px]">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">local_police</span>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Responder En Route</span>
+<span class="font-label-lg text-label-lg text-on-surface">3 mins away</span>
+</div>
+</div>
+</div>
+</div>
+<div class="h-1/3 flex flex-col px-margin-page pb-24 items-center text-center">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-stack-md">TRACK THE RESPONSE</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[400px]">Stay informed as registered responders acknowledge and handle the emergency.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Controls -->
+<div class="absolute bottom-0 left-0 w-full p-margin-page pb-8 bg-surface flex flex-col items-center gap-stack-lg z-50">
+<!-- Pagination Indicators -->
+<div class="flex gap-2 mb-2" id="indicators">
+<div class="w-2.5 h-2.5 rounded-full bg-primary transition-all duration-300 w-6"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-surface-dim transition-all duration-300"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-surface-dim transition-all duration-300"></div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex justify-between items-center h-touch-target-min">
+<div class="w-1/3"></div> <!-- Spacer to keep Next/Get Started centered or right-aligned nicely depending on design choice -->
+<button class="w-full h-touch-target-min bg-primary text-on-primary font-headline-md text-headline-md rounded-lg shadow-lg flex items-center justify-center gap-2 hover:bg-on-surface transition-colors" id="next-btn">
+                    Next
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="hidden w-full h-touch-target-min bg-secondary text-on-secondary font-headline-md text-headline-md rounded-lg shadow-lg flex items-center justify-center gap-2 hover:bg-secondary-container transition-colors" id="start-btn">
+                    Get Started
+                    <span class="material-symbols-outlined">verified_user</span>
+</button>
+</div>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const indicators = document.getElementById('indicators').children;
+            const nextBtn = document.getElementById('next-btn');
+            const startBtn = document.getElementById('start-btn');
+            const skipBtn = document.getElementById('skip-btn');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function updateUI() {
+                // Update slides
+                slides.forEach((slide, index) => {
+                    if (index === currentSlide) {
+                        slide.style.transform = 'translateX(0)';
+                        slide.style.zIndex = '10';
+                    } else if (index < currentSlide) {
+                        slide.style.transform = 'translateX(-100%)';
+                        slide.style.zIndex = '0';
+                    } else {
+                        slide.style.transform = 'translateX(100%)';
+                        slide.style.zIndex = '0';
+                    }
+                });
+
+                // Update indicators
+                Array.from(indicators).forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-primary transition-all duration-300 w-6';
+                    } else {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-surface-dim transition-all duration-300';
+                    }
+                });
+
+                // Update Buttons
+                if (currentSlide === totalSlides - 1) {
+                    nextBtn.classList.add('hidden');
+                    startBtn.classList.remove('hidden');
+                    skipBtn.style.opacity = '0';
+                    skipBtn.style.pointerEvents = 'none';
+                } else {
+                    nextBtn.classList.remove('hidden');
+                    startBtn.classList.add('hidden');
+                    skipBtn.style.opacity = '1';
+                    skipBtn.style.pointerEvents = 'auto';
+                }
+            }
+
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateUI();
+                }
+            }
+
+            function finishOnboarding() {
+                // Typically navigate to home/dashboard
+                console.log('Onboarding Complete');
+                // window.location.href = '/home';
+            }
+
+            nextBtn.addEventListener('click', nextSlide);
+            skipBtn.addEventListener('click', () => {
+                currentSlide = totalSlides - 1;
+                updateUI();
+            });
+            startBtn.addEventListener('click', finishOnboarding);
+
+            // Simple swipe support
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            const carousel = document.getElementById('carousel');
+            
+            carousel.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, false);
+            
+            carousel.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, false);
+            
+            function handleSwipe() {
+                if (touchEndX < touchStartX - 50) {
+                    // Swipe left
+                    nextSlide();
+                }
+                if (touchEndX > touchStartX + 50) {
+                    // Swipe right
+                    if (currentSlide > 0) {
+                        currentSlide--;
+                        updateUI();
+                    }
+                }
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Registration - Road Safety Guardian AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#410002",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#f9621a",
+                      "primary-container": "#1a2b4c",
+                      "on-surface": "#131b2e",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb4ab",
+                      "on-primary-fixed-variant": "#364669",
+                      "surface": "#faf8ff",
+                      "surface-container-high": "#e2e7ff",
+                      "surface-tint": "#4e5e82",
+                      "surface-container-highest": "#dae2fd",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#ffdad6",
+                      "on-primary-fixed": "#071b3b",
+                      "on-secondary": "#ffffff",
+                      "background": "#faf8ff",
+                      "tertiary-container": "#521800",
+                      "surface-container-low": "#f2f3ff",
+                      "inverse-surface": "#283044",
+                      "on-surface-variant": "#44474e",
+                      "primary-fixed-dim": "#b6c6f0",
+                      "primary-fixed": "#d8e2ff",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#ffdbce",
+                      "surface-dim": "#d2d9f4",
+                      "on-primary-container": "#8293ba",
+                      "on-background": "#131b2e",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#eef0ff",
+                      "tertiary": "#300b00",
+                      "outline": "#75777f",
+                      "primary": "#031636",
+                      "surface-bright": "#faf8ff",
+                      "on-secondary-fixed-variant": "#93000b",
+                      "outline-variant": "#c5c6cf",
+                      "secondary-container": "#e02928",
+                      "secondary": "#bb0112",
+                      "on-tertiary-fixed-variant": "#7f2b00",
+                      "tertiary-fixed-dim": "#ffb599",
+                      "surface-variant": "#dae2fd",
+                      "inverse-primary": "#b6c6f0",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#eaedff",
+                      "on-tertiary-fixed": "#370e00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1rem",
+                      "margin-page": "1.25rem",
+                      "stack-md": "1rem",
+                      "stack-lg": "1.5rem",
+                      "touch-target-min": "48px",
+                      "emergency-button-height": "72px",
+                      "stack-sm": "0.5rem"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "emergency-callout": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "emergency-callout": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center pt-8 px-margin-page pb-24 font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Transactional Top Bar (No Nav) -->
+<header class="w-full max-w-[600px] flex justify-center items-center h-touch-target-min mb-8">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Safety Guardian</h1>
+</header>
+<main class="w-full max-w-[600px] bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] p-6 md:p-8">
+<div class="mb-8">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-2">Create Account</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Register to activate your roadside emergency assistant.</p>
+</div>
+<form action="#" class="flex flex-col gap-stack-md" method="POST">
+<!-- Full Name -->
+<div class="flex flex-col gap-1">
+<label class="font-label-lg text-label-lg text-on-surface" for="fullName">Full Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">person</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-50 text-on-surface font-body-md transition-shadow" id="fullName" name="fullName" placeholder="e.g. Jane Doe" required="" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-1">
+<label class="font-label-lg text-label-lg text-on-surface" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">mail</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-50 text-on-surface font-body-md transition-shadow" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Phone -->
+<div class="flex flex-col gap-1">
+<label class="font-label-lg text-label-lg text-on-surface" for="phone">Phone Number <span class="text-on-surface-variant font-normal">(for emergency contacts)</span></label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">call</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-50 text-on-surface font-body-md transition-shadow" id="phone" name="phone" placeholder="(555) 000-0000" required="" type="tel"/>
+</div>
+</div>
+<!-- Password -->
+<div class="flex flex-col gap-1">
+<label class="font-label-lg text-label-lg text-on-surface" for="password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">lock</span>
+<input class="w-full h-[56px] pl-12 pr-12 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-50 text-on-surface font-body-md transition-shadow" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">visibility</span>
+</button>
+</div>
+</div>
+<!-- Preferred Language -->
+<div class="flex flex-col gap-1">
+<label class="font-label-lg text-label-lg text-on-surface" for="language">Preferred Language</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">language</span>
+<select class="w-full h-[56px] pl-12 pr-10 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-50 text-on-surface font-body-md appearance-none transition-shadow" id="language" name="language">
+<option selected="" value="en">English</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">arrow_drop_down</span>
+</div>
+</div>
+<!-- Terms Checkbox -->
+<div class="flex items-start gap-3 mt-2">
+<div class="flex items-center h-6">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface cursor-pointer bg-surface" id="terms" name="terms" required="" type="checkbox"/>
+</div>
+<label class="font-body-md text-body-md text-on-surface-variant" for="terms">
+                    I agree to the <a class="text-primary font-medium hover:underline underline-offset-2" href="#">Terms of Service</a> and <a class="text-primary font-medium hover:underline underline-offset-2" href="#">Privacy Policy</a>.
+                </label>
+</div>
+<!-- Submit Button -->
+<button class="mt-stack-lg w-full h-[56px] bg-primary text-on-primary rounded-xl font-headline-md text-headline-md flex items-center justify-center gap-2 hover:bg-inverse-surface active:scale-[0.98] transition-all duration-200 shadow-[0_8px_24px_rgba(0,0,0,0.1)]" type="submit">
+                Create Account
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+<div class="text-center mt-4">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Already have an account? <a class="text-primary font-medium hover:underline underline-offset-2" href="#">Log in here</a>
+</p>
+</div>
+</form>
+</main>
+</body></html>

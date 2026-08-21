@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Authority Incident Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#c5c6cf",
+                      "primary-container": "#031636",
+                      "secondary-container": "#00b954",
+                      "on-secondary-fixed": "#002109",
+                      "primary-fixed": "#d8e2ff",
+                      "surface-dim": "#131316",
+                      "on-tertiary-fixed-variant": "#673c24",
+                      "on-tertiary-container": "#a97459",
+                      "on-primary": "#1f3051",
+                      "surface": "#131316",
+                      "on-secondary": "#003915",
+                      "surface-container-high": "#292a2c",
+                      "tertiary-fixed-dim": "#f7b999",
+                      "outline-variant": "#44474e",
+                      "on-secondary-container": "#004119",
+                      "primary": "#b6c6ef",
+                      "on-error": "#690005",
+                      "surface-container-lowest": "#0d0e10",
+                      "tertiary": "#f7b999",
+                      "tertiary-fixed": "#ffdbca",
+                      "action-enroute": "#3B82F6",
+                      "surface-bright": "#39393c",
+                      "background": "#131316",
+                      "inverse-surface": "#e4e2e5",
+                      "status-critical": "#BB0112",
+                      "on-primary-fixed-variant": "#364669",
+                      "secondary-fixed-dim": "#4ae176",
+                      "outline": "#8f9099",
+                      "on-tertiary": "#4c2611",
+                      "action-accept": "#22C55E",
+                      "field-gray": "#1E293B",
+                      "on-tertiary-fixed": "#321201",
+                      "inverse-on-surface": "#303033",
+                      "surface-tint": "#b6c6ef",
+                      "secondary-fixed": "#6bff8f",
+                      "on-primary-container": "#7080a6",
+                      "error-container": "#93000a",
+                      "on-error-container": "#ffdad6",
+                      "surface-container": "#1f1f22",
+                      "surface-variant": "#343537",
+                      "responder-navy": "#031636",
+                      "surface-container-low": "#1b1b1e",
+                      "surface-container-highest": "#343537",
+                      "on-secondary-fixed-variant": "#005321",
+                      "on-surface": "#e4e2e5",
+                      "status-warning": "#F9621A",
+                      "on-primary-fixed": "#081b3b",
+                      "on-background": "#e4e2e5",
+                      "tertiary-container": "#2d0e00",
+                      "inverse-primary": "#4e5e82",
+                      "primary-fixed-dim": "#b6c6ef",
+                      "error": "#ffb4ab",
+                      "secondary": "#4ae176"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "tactical-gap": "12px",
+                      "grid-gutter": "16px",
+                      "touch-target": "56px",
+                      "container-padding": "20px",
+                      "section-stack": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "data-display": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-xl": [
+                              "JetBrains Mono"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "data-display": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-xl": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+      </script>
+<style>
+        .tactical-border { border: 2px solid theme('colors.action-accept'); }
+        .edge-light { border-top: 1px solid rgba(255,255,255,0.1); }
+      </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col pt-touch-target pb-[100px]">
+<!-- TopAppBar (Transactional - Nav shell partially suppressed, back action added) -->
+<header class="bg-surface dark:bg-surface w-full top-0 fixed z-50 border-b border-outline-variant flex items-center justify-between px-container-padding h-touch-target">
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-surface-variant transition-colors rounded-full p-2 active:scale-95 duration-75">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary tracking-tighter">ROAD GUARDIAN AI</h1>
+</div>
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shield</span>
+</header>
+<main class="flex-grow p-container-padding flex flex-col gap-section-stack max-w-5xl mx-auto w-full">
+<!-- Incident Header & Severity -->
+<section class="bg-field-gray rounded border-l-4 border-status-critical p-4 relative overflow-hidden edge-light shadow-lg">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="font-label-caps text-label-caps text-status-critical bg-status-critical/10 px-2 py-1 rounded inline-block mb-2">CRITICAL INCIDENT</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Multiple Vehicle Collision</h2>
+</div>
+<div class="text-right">
+<span class="font-data-display text-data-display text-status-critical">92</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant block">/100 SEVERITY</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Time Elapsed: 00:04:12 • ID: INC-84920</p>
+</section>
+<!-- Bento Grid for Data -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-grid-gutter">
+<!-- AI Summary -->
+<section class="md:col-span-8 bg-field-gray rounded p-4 edge-light border border-outline-variant">
+<h3 class="font-headline-md text-headline-md text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+                    AI Summary
+                </h3>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                    High-speed impact detected on I-95 Northbound. Telemetry indicates 3 vehicles involved, including a commercial transit vehicle. Airbags deployed in 2 vehicles. Probable road blockage across all northbound lanes. Immediate medical and heavy recovery units advised.
+                </p>
+</section>
+<!-- Vehicle Info Data Grid -->
+<section class="md:col-span-4 bg-field-gray rounded p-4 edge-light border border-outline-variant">
+<h3 class="font-headline-md text-headline-md text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">directions_car</span>
+                    Primary Target
+                </h3>
+<div class="grid grid-cols-2 gap-y-4">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-1">PLATE</span>
+<span class="font-headline-md text-headline-md text-on-surface">BUS-4029</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-1">TYPE</span>
+<span class="font-headline-md text-headline-md text-on-surface">Transit</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-1">SPEED AT IMPACT</span>
+<span class="font-headline-md text-headline-md text-status-warning">74 MPH</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-1">STATUS</span>
+<span class="font-headline-md text-headline-md text-status-critical">IMMOBILIZED</span>
+</div>
+</div>
+</section>
+<!-- Location Map -->
+<section class="md:col-span-6 bg-field-gray rounded overflow-hidden h-[300px] relative border border-outline-variant edge-light">
+<div class="absolute top-2 left-2 z-10 bg-surface/80 p-2 rounded backdrop-blur-sm">
+<span class="font-label-caps text-label-caps text-on-surface block">I-95 Northbound, Mile 42</span>
+<span class="font-body-md text-body-md text-on-surface-variant block">Lat: 39.1234, Lon: -76.9876</span>
+</div>
+<img class="w-full h-full object-cover" data-alt="A dark-themed tactical digital map interface designed for emergency responders. The map displays a complex highway interchange with stark, high-contrast lines in dark grays and deep blues. A glowing, oversized red critical marker with a directional heading indicator sits prominently in the center of the interchange, signifying a major collision site. Minimalist typography and a gritty, industrial visual style." data-location="Baltimore" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgON3FvEgKhao_YNnUYQPpddusDBvkHKIA-PymuD-pbLxc1E25Vo8G0wnaQZcSCe5dc1tUGIIPxJG5xt_hUqGsY1f_0mHXorwCinSti10YmV7s0DFe71N_CVD3yaYaMk5fP_ECTqhSIAiJJ7oHccjO-vMSg22xSEnpmHV9uKHfKsMn3fR3ffg_RJ731UH9b02V38bxSwqC4z0Zw7hcy5UjEJDDH_bWv0JwCpKbIKM7sO4thBlbPHwl"/>
+<!-- Tactical Map Marker overlay -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="relative w-10 h-10 bg-status-critical rounded-full flex items-center justify-center animate-pulse shadow-[0_0_15px_rgba(187,1,18,0.7)]">
+<span class="material-symbols-outlined text-on-error">warning</span>
+<div class="absolute -top-2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[8px] border-b-status-critical transform rotate-45"></div>
+</div>
+</div>
+</section>
+<!-- Evidence Thumbnails -->
+<section class="md:col-span-6 bg-field-gray rounded p-4 border border-outline-variant edge-light flex flex-col">
+<h3 class="font-headline-md text-headline-md text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">photo_camera</span>
+                    Telematics &amp; Visuals
+                </h3>
+<div class="grid grid-cols-2 gap-tactical-gap flex-grow">
+<div class="relative rounded overflow-hidden group cursor-pointer border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A gritty, low-light dashboard camera still image showing the immediate aftermath of a severe multi-vehicle collision on a highway at night. The scene is illuminated by harsh, glaring headlights and the red flashes of brake lights. Smashed metal and debris scatter across the dark asphalt. The visual style is grainy and raw, typical of emergency dashcam footage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCVWtNPtQwXP_gdcyBf6jhyg1p19CchtVG5B1O_fqT0y2fwlSMKs3ctnY9XnZu3l0CFCIJ81h01xofn9jvHIkqKIu2acAaxTHzoWjpepCO0vEx-p88P2-xfZWnri3-atXSbezHiL2B1ACulCZDQex62GPN2ejMZzVXQ3eVCma_4mTag0UMBR6YMqumJ5Yy-Cg35WJmws94oZf7MpL2TXW1r7R2O5VsWf9DASK9Etg-t58P2gGnXyzG"/>
+<div class="absolute bottom-0 left-0 right-0 bg-surface/90 p-1 flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface">DASHCAM_A</span>
+<span class="material-symbols-outlined text-on-surface text-sm">videocam</span>
+</div>
+</div>
+<div class="relative rounded overflow-hidden group cursor-pointer border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A high-contrast, synthetic computer-generated rendering of a vehicle collision reconstruction. The image shows a top-down wireframe view of a highway with three box-like vehicle models intersecting at harsh angles. The background is pitch black, with the wireframes glowing in stark red and orange to indicate impact zones and severity. The aesthetic is purely functional and clinical, designed for rapid data analysis." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaWSQjunEK2EXbwUFKAHdKoROiGTF3hE9EbuWnNXYEmMCc0F-ViXnttyCnvMvMCmXeiaKfLnHRu3Ww9bXVuwJ6XINdgC90fPMiCgClQvG5ksCfJZ7NbQ4AfVaReRAiKv5HMdi7qrkEpU61y-la0m17rmhWN6DimFqoh1fVs-0qwAwJnswZMMP_1eT-p7IbLcEoF9EU5B3TrVcQqqStmLK9WCEccCOIhsGWiySwcLSoVaNm6c372CZQ"/>
+<div class="absolute bottom-0 left-0 right-0 bg-surface/90 p-1 flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface">IMPACT_SIM</span>
+<span class="material-symbols-outlined text-on-surface text-sm">3d_rotation</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Tactical Dock (Bottom Actions) -->
+<div class="fixed bottom-0 w-full z-50 bg-surface-container-high border-t-2 border-outline-variant p-4 px-container-padding flex gap-4 h-[100px] items-center pb-8 md:pb-4">
+<button class="flex-1 bg-surface-variant text-on-surface-variant font-headline-lg text-headline-lg h-full rounded edge-light border border-outline-variant hover:bg-surface-container-highest transition-colors active:scale-95 duration-75 flex items-center justify-center gap-2 max-w-[200px]">
+<span class="material-symbols-outlined">close</span>
+            REJECT
+        </button>
+<button class="flex-grow bg-action-accept text-on-secondary-fixed font-headline-lg text-headline-lg h-full rounded edge-light tactical-border hover:bg-opacity-90 transition-all active:scale-95 duration-75 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(34,197,94,0.2)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            ACCEPT EMERGENCY
+        </button>
+</div>
+</body></html>

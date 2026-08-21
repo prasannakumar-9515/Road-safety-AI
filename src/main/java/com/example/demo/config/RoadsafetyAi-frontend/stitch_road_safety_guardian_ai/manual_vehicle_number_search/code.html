@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Enter Vehicle Number</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#410002",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#f9621a",
+                      "primary-container": "#1a2b4c",
+                      "on-surface": "#131b2e",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb4ab",
+                      "on-primary-fixed-variant": "#364669",
+                      "surface": "#faf8ff",
+                      "surface-container-high": "#e2e7ff",
+                      "surface-tint": "#4e5e82",
+                      "surface-container-highest": "#dae2fd",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#ffdad6",
+                      "on-primary-fixed": "#071b3b",
+                      "on-secondary": "#ffffff",
+                      "background": "#faf8ff",
+                      "tertiary-container": "#521800",
+                      "surface-container-low": "#f2f3ff",
+                      "inverse-surface": "#283044",
+                      "on-surface-variant": "#44474e",
+                      "primary-fixed-dim": "#b6c6f0",
+                      "primary-fixed": "#d8e2ff",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#ffdbce",
+                      "surface-dim": "#d2d9f4",
+                      "on-primary-container": "#8293ba",
+                      "on-background": "#131b2e",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#eef0ff",
+                      "tertiary": "#300b00",
+                      "outline": "#75777f",
+                      "primary": "#031636",
+                      "surface-bright": "#faf8ff",
+                      "on-secondary-fixed-variant": "#93000b",
+                      "outline-variant": "#c5c6cf",
+                      "secondary-container": "#e02928",
+                      "secondary": "#bb0112",
+                      "on-tertiary-fixed-variant": "#7f2b00",
+                      "tertiary-fixed-dim": "#ffb599",
+                      "surface-variant": "#dae2fd",
+                      "inverse-primary": "#b6c6f0",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#eaedff",
+                      "on-tertiary-fixed": "#370e00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1rem",
+                      "margin-page": "1.25rem",
+                      "stack-md": "1rem",
+                      "stack-lg": "1.5rem",
+                      "touch-target-min": "48px",
+                      "emergency-button-height": "72px",
+                      "stack-sm": "0.5rem"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "emergency-callout": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "emergency-callout": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Custom styles to ensure full height and smooth scrolling */
+        html, body {
+            height: 100%;
+            overscroll-behavior-y: none;
+        }
+        
+        /* High-contrast focus states for accessibility */
+        *:focus-visible {
+            outline: 3px solid #031636;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md flex flex-col h-full overflow-hidden w-full max-w-[600px] mx-auto relative">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto bg-surface text-primary border-b border-outline-variant transition-colors duration-200 docked full-width top-0 z-10 shrink-0">
+<div class="flex items-center gap-2">
+<button aria-label="Go back" class="h-touch-target-min w-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-container transition-colors duration-200">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-md md:text-headline-md text-primary font-bold tracking-tight text-center flex-1 pr-12">Safety Guardian</h1>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto px-margin-page py-stack-lg flex flex-col">
+<div class="flex-1 flex flex-col justify-center items-center max-w-sm mx-auto w-full">
+<div class="mb-stack-lg text-center w-full">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-stack-sm">Enter Vehicle Number</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Input the alphanumeric code found on the vehicle to verify its status.</p>
+</div>
+<!-- Input Form Area -->
+<div class="w-full bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm mb-stack-lg relative z-10">
+<div class="mb-6 relative">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2 font-semibold" for="vehicle-number">Vehicle Code</label>
+<div class="relative">
+<input autocapitalize="characters" autocomplete="off" autocorrect="off" class="w-full h-14 pl-4 pr-12 rounded-lg border-outline bg-surface-container-lowest text-on-surface font-body-lg text-body-lg placeholder:text-outline-variant focus:border-primary focus:ring-2 focus:ring-primary transition-all duration-200 uppercase" id="vehicle-number" name="vehicle-number" placeholder="e.g. BUS-4029" spellcheck="false" type="text"/>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-outline-variant">
+<span class="material-symbols-outlined">directions_bus</span>
+</div>
+</div>
+</div>
+<button class="w-full h-14 bg-primary text-on-primary font-headline-md text-headline-md rounded-lg shadow-md hover:bg-primary/90 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+                    FIND VEHICLE
+                </button>
+</div>
+<!-- Secondary Action Area -->
+<div class="w-full text-center mt-auto pb-stack-lg">
+<div class="flex items-center justify-center gap-4 mb-4">
+<div class="h-px bg-outline-variant flex-1"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">or</span>
+<div class="h-px bg-outline-variant flex-1"></div>
+</div>
+<button class="w-full h-14 bg-surface-container-low text-primary border border-outline-variant font-label-lg text-label-lg rounded-lg hover:bg-surface-container transition-colors duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+                    Scan QR Instead
+                </button>
+</div>
+</div>
+</main>
+<!-- Suppressing BottomNav because this is a transactional flow task-focused on search input -->
+<script>
+        // Simple script to force uppercase input and add hyphens if needed (rudimentary example)
+        document.addEventListener('DOMContentLoaded', () => {
+            const vehicleInput = document.getElementById('vehicle-number');
+            if(vehicleInput) {
+                vehicleInput.addEventListener('input', function(e) {
+                    let val = e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+                    e.target.value = val;
+                });
+            }
+        });
+    </script>
+</body></html>

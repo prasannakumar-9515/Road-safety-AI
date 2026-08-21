@@ -1,0 +1,53 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------< com.roadsafetyguardian:road-safety-guardian-backend >---------
+[INFO] Building Road Safety Guardian AI Backend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ road-safety-guardian-backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ road-safety-guardian-backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ road-safety-guardian-backend ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ road-safety-guardian-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 12 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] /C:/Users/prasa/Documents/workspace-spring-tools-for-eclipse-4.31.0.RELEASE/Roadsafety-Backend2/src/test/java/com/example/demo/CloudinaryIntegrationTest.java: C:\Users\prasa\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\Roadsafety-Backend2\src\test\java\com\example\demo\CloudinaryIntegrationTest.java uses unchecked or unsafe operations.
+[INFO] /C:/Users/prasa/Documents/workspace-spring-tools-for-eclipse-4.31.0.RELEASE/Roadsafety-Backend2/src/test/java/com/example/demo/CloudinaryIntegrationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/prasa/Documents/workspace-spring-tools-for-eclipse-4.31.0.RELEASE/Roadsafety-Backend2/src/test/java/com/example/demo/RealTimeTrackingModuleTest.java:[206,9] cannot find symbol
+  symbol:   class AuthResponse
+  location: class com.example.demo.RealTimeTrackingModuleTest
+[ERROR] /C:/Users/prasa/Documents/workspace-spring-tools-for-eclipse-4.31.0.RELEASE/Roadsafety-Backend2/src/test/java/com/example/demo/RealTimeTrackingModuleTest.java:[206,99] cannot find symbol
+  symbol:   class AuthResponse
+  location: class com.example.demo.RealTimeTrackingModuleTest
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.327 s
+[INFO] Finished at: 2026-08-19T21:10:57+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.0:testCompile (default-testCompile) on project road-safety-guardian-backend: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/prasa/Documents/workspace-spring-tools-for-eclipse-4.31.0.RELEASE/Roadsafety-Backend2/src/test/java/com/example/demo/RealTimeTrackingModuleTest.java:[206,9] cannot find symbol
+[ERROR]   symbol:   class AuthResponse
+[ERROR]   location: class com.example.demo.RealTimeTrackingModuleTest
+[ERROR] /C:/Users/prasa/Documents/workspace-spring-tools-for-eclipse-4.31.0.RELEASE/Roadsafety-Backend2/src/test/java/com/example/demo/RealTimeTrackingModuleTest.java:[206,99] cannot find symbol
+[ERROR]   symbol:   class AuthResponse
+[ERROR]   location: class com.example.demo.RealTimeTrackingModuleTest
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

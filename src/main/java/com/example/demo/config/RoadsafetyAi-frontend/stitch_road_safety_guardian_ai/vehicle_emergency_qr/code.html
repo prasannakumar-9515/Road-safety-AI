@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vehicle Emergency QR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "surface-container": "#eaedff",
+                      "on-tertiary-fixed-variant": "#7f2b00",
+                      "tertiary": "#300b00",
+                      "on-tertiary-fixed": "#370e00",
+                      "on-secondary-fixed": "#410002",
+                      "surface-container-highest": "#dae2fd",
+                      "on-primary-container": "#8293ba",
+                      "tertiary-container": "#521800",
+                      "surface-container-lowest": "#ffffff",
+                      "surface": "#faf8ff",
+                      "on-background": "#131b2e",
+                      "primary-container": "#1a2b4c",
+                      "primary-fixed-dim": "#b6c6f0",
+                      "surface-container-high": "#e2e7ff",
+                      "on-tertiary-container": "#f9621a",
+                      "on-secondary-fixed-variant": "#93000b",
+                      "surface-tint": "#4e5e82",
+                      "primary-fixed": "#d8e2ff",
+                      "background": "#faf8ff",
+                      "surface-bright": "#faf8ff",
+                      "on-primary-fixed-variant": "#364669",
+                      "outline": "#75777f",
+                      "on-secondary-container": "#fffbff",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#c5c6cf",
+                      "tertiary-fixed": "#ffdbce",
+                      "inverse-primary": "#b6c6f0",
+                      "surface-dim": "#d2d9f4",
+                      "on-tertiary": "#ffffff",
+                      "inverse-on-surface": "#eef0ff",
+                      "secondary": "#bb0112",
+                      "on-primary-fixed": "#071b3b",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#ffb4ab",
+                      "primary": "#031636",
+                      "inverse-surface": "#283044",
+                      "secondary-container": "#e02928",
+                      "surface-variant": "#dae2fd",
+                      "surface-container-low": "#f2f3ff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#ffb599",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#ffdad6",
+                      "on-surface": "#131b2e",
+                      "on-surface-variant": "#44474e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1rem",
+                      "stack-sm": "0.5rem",
+                      "margin-page": "1.25rem",
+                      "touch-target-min": "48px",
+                      "stack-lg": "1.5rem",
+                      "stack-md": "1rem",
+                      "emergency-button-height": "72px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "emergency-callout": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-xl": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "emergency-callout": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 1,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen font-body-md">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 bg-surface border-b border-outline-variant flat no shadows transition-colors duration-200">
+<div class="flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A small, professional avatar placeholder showing a generic user silhouette in a minimal style against a light gray background. The overall aesthetic is clean and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAczaskO1assIw99UGsbay3HX9qRpxDr57iDGydsn3YNHX53RUhthfnIs7gaDK0WbXOknLM_l3YsNB3_idTcU6X7POypZEZg5xh49jNL8CTahlyZYEtdVI4ODbzAEbykvYYN5VLy00m7A1Cml-63GeNvDvFOrESNgy4cY0Db5WgJXCt_kLbXupY6cuFsloYAEMHuScCYZaTNI6JPxpKYl4Q8_lmlUVmaBO7U4gHOxWinQUZFMsjitUt"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Safety Guardian</h1>
+</div>
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-container text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="w-full max-w-[600px] mx-auto px-margin-page pt-6 pb-24 flex flex-col gap-stack-lg">
+<!-- Header Section -->
+<div class="flex flex-col items-center text-center gap-stack-sm">
+<h2 class="font-headline-lg text-headline-lg text-primary">Vehicle Emergency QR</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Place this QR where it can be safely accessed during a road emergency.</p>
+</div>
+<!-- QR Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col items-center gap-stack-md">
+<!-- QR Code Placeholder -->
+<div class="w-64 h-64 bg-surface-container flex items-center justify-center rounded-lg border border-outline overflow-hidden">
+<img alt="Emergency QR Code" class="w-full h-full object-contain p-4" data-alt="A highly detailed, scannable, large black and white QR code centered on a pristine white background. The QR code represents digital emergency vehicle information. The image is crisp, high contrast, and perfectly square, suitable for printing or scanning on a mobile device." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0I3_ChECFxUgxAOlFnEHzXcdX59zY4S-US2ZZqPEed_AqXk5pP6nI-Drn2mM1wUifg_0G7f69jAx7j4OvHhJ9ZrglQOZZppqli0HEdPwjg3uDgA4xtGIle40LcKdN3Qv4q7CD8BU0QfvSvyqBfNmBbsi5nP9c5JLu82L5MrV7hNrIgNcHb__C1jUfchvTH9otuQ23zSibZG8OtN_c4QGM-XnQDM0cv2zSeleXL07dDb4e2vtmJrh7"/>
+</div>
+<div class="w-full border-t border-outline-variant pt-4 flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Vehicle Number</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">AP 39 AB 1234</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Type</span>
+<span class="font-label-lg text-label-lg text-on-surface">CAR</span>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status</span>
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                        ACTIVE
+                    </span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-stack-md">
+<button class="w-full h-touch-target-min bg-primary text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary-container transition-colors shadow-md">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                SAVE QR
+            </button>
+<div class="flex gap-stack-md">
+<button class="flex-1 h-touch-target-min bg-surface-container text-primary border border-primary-fixed rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+                    SHARE QR
+                </button>
+<button class="flex-1 h-touch-target-min bg-surface-container text-primary border border-primary-fixed rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">print</span>
+                    PRINT
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Suppressed as this is a specific functional page, not a main destination) -->
+</body></html>

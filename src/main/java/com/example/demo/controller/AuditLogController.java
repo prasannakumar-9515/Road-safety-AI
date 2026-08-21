@@ -36,7 +36,7 @@ public class AuditLogController {
 
     @PutMapping("/{id}")
     public ResponseEntity<AuditLog> update(@PathVariable Long id,
-                                         @Valid @RequestBody AuditLog entity) {
+            @Valid @RequestBody AuditLog entity) {
         return ResponseEntity.ok(service.update(id, entity));
     }
 

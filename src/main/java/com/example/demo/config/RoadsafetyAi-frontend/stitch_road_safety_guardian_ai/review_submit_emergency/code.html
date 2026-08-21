@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review &amp; Submit Emergency</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#410002",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#f9621a",
+                        "primary-container": "#1a2b4c",
+                        "on-surface": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "on-primary-fixed-variant": "#364669",
+                        "surface": "#faf8ff",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-tint": "#4e5e82",
+                        "surface-container-highest": "#dae2fd",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdad6",
+                        "on-primary-fixed": "#071b3b",
+                        "on-secondary": "#ffffff",
+                        "background": "#faf8ff",
+                        "tertiary-container": "#521800",
+                        "surface-container-low": "#f2f3ff",
+                        "inverse-surface": "#283044",
+                        "on-surface-variant": "#44474e",
+                        "primary-fixed-dim": "#b6c6f0",
+                        "primary-fixed": "#d8e2ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary-container": "#8293ba",
+                        "on-background": "#131b2e",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eef0ff",
+                        "tertiary": "#300b00",
+                        "outline": "#75777f",
+                        "primary": "#031636",
+                        "surface-bright": "#faf8ff",
+                        "on-secondary-fixed-variant": "#93000b",
+                        "outline-variant": "#c5c6cf",
+                        "secondary-container": "#e02928",
+                        "secondary": "#bb0112",
+                        "on-tertiary-fixed-variant": "#7f2b00",
+                        "tertiary-fixed-dim": "#ffb599",
+                        "surface-variant": "#dae2fd",
+                        "inverse-primary": "#b6c6f0",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "on-tertiary-fixed": "#370e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1rem",
+                        "margin-page": "1.25rem",
+                        "stack-md": "1rem",
+                        "stack-lg": "1.5rem",
+                        "touch-target-min": "48px",
+                        "emergency-button-height": "72px",
+                        "stack-sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "emergency-callout": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "emergency-callout": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md text-body-md pb-[72px]">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary font-headline-md text-headline-md sticky full-width top-0 border-b border-outline-variant flat no shadows transition-colors duration-200 z-40">
+<div class="flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto">
+<button class="flex items-center justify-center w-touch-target-min h-touch-target-min hover:bg-surface-container rounded-full transition-colors duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary flex-1 text-center truncate">Safety Guardian</div>
+<button class="flex items-center justify-center w-touch-target-min h-touch-target-min hover:bg-surface-container rounded-full transition-colors duration-200 text-on-surface-variant">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A small circular avatar placeholder image showing a silhouette of a person. Minimalist, light gray background, corporate modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtp9whme4MnYrEc6tuMRsKK6ZKES8KhT7VU0NfEWIe2kZzwmEYiB7yJ1u--GHdvwxLe1wAYpwKMHk_tl6QlmYF9hHj6BRO-tHzI711mH2TroiRo88Z2wV4LPiARhbcGAx4JloGeZ-YGeOj0piJbelOif8uqkvopzvpjbIK_hT5Kz5JYNDVT1relcoOmPlQGG3WuXvfZymrTBfv75BmbeJo3JW_U1XrdZ84QtPH8T9uFPhghvXHu9wd"/>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[600px] mx-auto px-margin-page py-stack-md flex flex-col gap-stack-lg">
+<!-- Stepper -->
+<div class="w-full flex items-center justify-between mb-stack-sm">
+<div class="h-1 bg-primary w-[18%] rounded-full"></div>
+<div class="h-1 bg-primary w-[18%] rounded-full"></div>
+<div class="h-1 bg-primary w-[18%] rounded-full"></div>
+<div class="h-1 bg-primary w-[18%] rounded-full"></div>
+<div class="h-1 bg-primary w-[18%] rounded-full relative">
+<div class="absolute -right-1 -top-1 w-3 h-3 bg-primary rounded-full animate-pulse border-2 border-surface"></div>
+</div>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<h1 class="font-headline-xl text-headline-xl text-primary">Review &amp; Submit</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Please confirm the details of your emergency report before submission.</p>
+</div>
+<!-- Summary Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Incident Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] flex flex-col gap-stack-sm">
+<div class="flex items-center gap-stack-sm text-primary">
+<span class="material-symbols-outlined" data-icon="warning" data-weight="fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h3 class="font-label-lg text-label-lg">Incident Type</h3>
+</div>
+<div class="flex justify-between items-end">
+<div class="font-body-lg text-body-lg font-semibold text-on-surface">Vehicle Accident</div>
+<button class="text-primary font-label-sm text-label-sm hover:underline">Edit</button>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container p-2 rounded">
+                    Involves multiple vehicles. No fire reported.
+                </div>
+</div>
+<!-- Vehicle Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] flex flex-col gap-stack-sm">
+<div class="flex items-center gap-stack-sm text-primary">
+<span class="material-symbols-outlined" data-icon="directions_car" data-weight="fill" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+<h3 class="font-label-lg text-label-lg">Vehicle Involved</h3>
+</div>
+<div class="flex justify-between items-end">
+<div class="font-body-lg text-body-lg font-semibold text-on-surface">Toyota Camry 2021</div>
+<button class="text-primary font-label-sm text-label-sm hover:underline">Edit</button>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container p-2 rounded font-mono">
+                    LP: ABC-1234
+                </div>
+</div>
+<!-- Location Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] flex flex-col gap-stack-sm md:col-span-2">
+<div class="flex items-center gap-stack-sm text-primary">
+<span class="material-symbols-outlined" data-icon="location_on" data-weight="fill" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<h3 class="font-label-lg text-label-lg">Location</h3>
+</div>
+<div class="flex justify-between items-start">
+<div class="font-body-lg text-body-lg font-semibold text-on-surface">1234 Interstate 80 Westbound</div>
+<button class="text-primary font-label-sm text-label-sm hover:underline">Edit</button>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Mile marker 45. Next to the large digital billboard.</div>
+</div>
+<!-- Evidence Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] flex flex-col gap-stack-sm md:col-span-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-stack-sm text-primary">
+<span class="material-symbols-outlined" data-icon="photo_camera" data-weight="fill" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+<h3 class="font-label-lg text-label-lg">Evidence Provided</h3>
+</div>
+<button class="text-primary font-label-sm text-label-sm hover:underline">Edit</button>
+</div>
+<div class="flex gap-2 mt-2 overflow-x-auto pb-2">
+<div class="w-16 h-16 rounded border border-outline-variant bg-surface-container flex-shrink-0 flex items-center justify-center text-on-surface-variant relative overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A small thumbnail showing a damaged car bumper. Corporate modern style, clear daytime lighting. Minimalist presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJhh-0-FIsjXgyAHL42bJfrfu_Ymv23JVGh5u0p0AZ199jmR-8ulAWsg6oLICoBqhkxF3q3BgJlqZWRw6SEr7v7OxYMv9Q_39lQsM6YOrCZN5yhj-VHibYAFgloYdFK3XMFukukXGf5sr51EGQCtlpq2GgyhsMHdG5x4NE-Mx6alYkl62AiQbrXTMR4GqKSPW2yNlBHJfMkomBkXUAHBxWVC714fGsvXxM5GUF_jIhrTemQ_CpQ92R"/>
+</div>
+<div class="w-16 h-16 rounded border border-outline-variant bg-surface-container flex-shrink-0 flex items-center justify-center text-on-surface-variant relative overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A small thumbnail showing a wide shot of a road intersection with two stopped cars. Corporate modern style, clear daytime lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTyLDaBYT_Wc3fkzUbXbkT3_sukWz6-o7IhzRYGzcbzF5gAI8ptGL8GiTR--nUaxqRZhpxu8w_vwlNmmAuHIF_Brrgkzwk4l3Fo3Ni7qteJHoytvztWDjxac2FsHSENxzFmAfeEXtv7sfF6zTyqRmc8ZjOUA4Qq_g326yf5b4CM3G6Rxxcw3QrxyJ4o0yxbCgHFaxqGpPIqmuFZNBiy0LeJBYPQCAe36VI3fdmvFUwnhDUxLgL9W0T"/>
+</div>
+<div class="w-16 h-16 rounded border border-outline-variant bg-surface-container flex-shrink-0 flex items-center justify-center flex-col text-on-surface-variant">
+<span class="material-symbols-outlined text-xl" data-icon="mic">mic</span>
+</div>
+<div class="w-16 h-16 rounded border border-outline-variant bg-surface-container-low border-dashed flex-shrink-0 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">3 files attached (2 images, 1 audio)</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant p-margin-page pb-[calc(1.25rem+env(safe-area-inset-bottom))] z-50 shadow-[0_-4px_24px_rgba(0,0,0,0.1)]">
+<div class="w-full max-w-[600px] mx-auto flex flex-col gap-stack-sm">
+<button class="w-full h-emergency-button-height bg-secondary text-on-secondary rounded-xl flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.15)] hover:bg-secondary-container transition-colors duration-200">
+<span class="material-symbols-outlined text-3xl" data-icon="send" data-weight="fill" style="font-variation-settings: 'FILL' 1;">send</span>
+<span class="font-headline-lg text-headline-lg uppercase">SUBMIT EMERGENCY</span>
+</button>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center">AI analysis will begin after submission.</p>
+</div>
+</div>
+</body></html>

@@ -1,12 +1,16 @@
 package com.example.demo.service;
 
-import com.example.demo.entity.AiAnalysis;
-import java.util.List;
+import com.example.demo.dto.AiAnalysisResponse;
 
 public interface AiAnalysisService {
-    AiAnalysis create(AiAnalysis entity);
-    AiAnalysis getById(Long id);
-    List<AiAnalysis> getAll();
-    AiAnalysis update(Long id, AiAnalysis entity);
-    void delete(Long id);
+
+    /**
+     * Run AI analysis on all evidence belonging to the given emergency.
+     */
+    AiAnalysisResponse analyzeEmergency(String userEmail, Long emergencyId);
+
+    /**
+     * Get the latest completed AI analysis for the given emergency.
+     */
+    AiAnalysisResponse getAnalysisByEmergencyId(String userEmail, Long emergencyId);
 }

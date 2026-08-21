@@ -2,45 +2,104 @@ package com.example.demo.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name="ai_analysis")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Table(name = "ai_analysis")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AiAnalysis {
-    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(fetch=FetchType.LAZY, optional=false)
-    @JoinColumn(name="incident_id", nullable=false, unique=true)
-    private Incident incident;
+    @Column(name = "emergency_id", nullable = false)
+    private Long emergencyId;
 
-    @Column(length=60)
-    private String incidentClass;
+    @Column(name = "incident_detected")
+    private Boolean incidentDetected;
 
-    @Column(length=20)
+    @Column(name = "incident_types", length = 500)
+    private String incidentTypes;
+
+    @Column(name = "severity", length = 20)
     private String severity;
 
+    @Column(name = "severity_score")
+    private Double severityScore;
+
+    @Column(name = "confidence_score")
     private Double confidenceScore;
 
-    private Boolean vehicleDamage;
-    private Boolean fireDetected;
-    private Boolean smokeDetected;
-    private Boolean personsDetected;
-    private Boolean possibleInjury;
+    @Column(name = "vehicle_count")
     private Integer vehicleCount;
 
-    @Column(columnDefinition="TEXT")
+    @Column(name = "persons_detected")
+    private Integer personsDetected;
+
+    @Column(name = "vehicle_damage", length = 20)
+    private String vehicleDamage;
+
+    @Column(name = "fire_detected")
+    private Boolean fireDetected;
+
+    @Column(name = "smoke_detected")
+    private Boolean smokeDetected;
+
+    @Column(name = "road_obstruction_detected")
+    private Boolean roadObstructionDetected;
+
+    @Column(name = "possible_injury")
+    private Boolean possibleInjury;
+
+    @Column(name = "hazards", length = 1000)
+    private String hazards;
+
+    @Column(name = "recommended_services", length = 500)
+    private String recommendedServices;
+
+    @Column(name = "ai_summary", columnDefinition = "TEXT")
     private String aiSummary;
 
-    @Column(columnDefinition="TEXT")
+    @Column(name = "recommended_action", length = 1000)
     private String recommendedAction;
 
-    @Column(length=100)
+    @Column(name = "status", nullable = false, length = 20)
+    private String status;
+
+    @Column(name = "model_name", length = 100)
     private String modelName;
 
+    @Column(name = "processing_time_ms")
+    private Long processingTimeMs;
+
+    @Column(name = "voice_transcript", columnDefinition = "TEXT")
+    private String voiceTranscript;
+
+    @Column(name = "modalities_used", length = 200)
+    private String modalitiesUsed;
+
+    @Column(name = "evidence_count")
+    private Integer evidenceCount;
+
+    @Column(name = "warnings", columnDefinition = "TEXT")
+    private String warnings;
+
+    @Column(name = "analyzed_at")
     private LocalDateTime analyzedAt;
 
     @PrePersist
-    void prePersist() { analyzedAt = LocalDateTime.now(); }
+    protected void onCreate() {
+        if (analyzedAt == null) {
+            analyzedAt = LocalDateTime.now();
+        }
+        if (status == null) {
+            status = "PENDING";
+        }
+    }
 }
