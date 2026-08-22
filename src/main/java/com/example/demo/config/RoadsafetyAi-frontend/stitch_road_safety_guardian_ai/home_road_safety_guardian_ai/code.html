@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Road Safety Guardian - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#ffb599",
+                      "tertiary-container": "#521800",
+                      "primary": "#031636",
+                      "on-secondary-fixed": "#410002",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed": "#071b3b",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "outline-variant": "#c5c6cf",
+                      "surface-dim": "#d2d9f4",
+                      "on-tertiary-fixed": "#370e00",
+                      "on-tertiary-fixed-variant": "#7f2b00",
+                      "on-primary-fixed-variant": "#364669",
+                      "primary-fixed-dim": "#b6c6f0",
+                      "tertiary": "#300b00",
+                      "surface": "#faf8ff",
+                      "secondary": "#bb0112",
+                      "on-secondary-fixed-variant": "#93000b",
+                      "surface-container": "#eaedff",
+                      "surface-tint": "#4e5e82",
+                      "primary-container": "#1a2b4c",
+                      "background": "#faf8ff",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#131b2e",
+                      "secondary-fixed": "#ffdad6",
+                      "surface-container-highest": "#dae2fd",
+                      "on-secondary-container": "#fffbff",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#44474e",
+                      "secondary-container": "#e02928",
+                      "outline": "#75777f",
+                      "secondary-fixed-dim": "#ffb4ab",
+                      "primary-fixed": "#d8e2ff",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#e2e7ff",
+                      "on-primary-container": "#8293ba",
+                      "inverse-on-surface": "#eef0ff",
+                      "surface-variant": "#dae2fd",
+                      "on-tertiary-container": "#f9621a",
+                      "inverse-surface": "#283044",
+                      "on-surface": "#131b2e",
+                      "tertiary-fixed": "#ffdbce",
+                      "surface-bright": "#faf8ff",
+                      "inverse-primary": "#b6c6f0",
+                      "surface-container-low": "#f2f3ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1rem",
+                      "emergency-button-height": "72px",
+                      "touch-target-min": "48px",
+                      "stack-sm": "0.5rem",
+                      "margin-page": "1.25rem",
+                      "stack-md": "1rem",
+                      "stack-lg": "1.5rem"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "emergency-callout": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "emergency-callout": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .pulse-animation {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(186, 26, 26, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-20 max-w-[600px] mx-auto relative antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 border-b border-outline-variant bg-surface text-primary flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto z-40 relative">
+<div class="flex items-center gap-stack-sm">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex-shrink-0 border border-outline-variant">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of an Indian male user, smiling slightly, set against a clean, well-lit studio background. The lighting is soft and bright, reflecting a modern, optimistic corporate aesthetic suitable for an avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7qRMDwvwPgHoNSZES2fzUHHCthodNsNmRL6w6iFWNjBNHiKn3suTPqAulNXpkejntfJBhjdDDU3MXM_QVjpXv6JS5l77nQ-C2-4viV3SVVf6X9eonwePr6Cv6rrZhss4Qf5alodszv2ZS0thwD3x9xRlnIPai4n2w_ef06RtdLCwY73zjdPVOUQ_Szr0bCFVik1xAS4nuSlRWcFIMWJcx-DLQJZdVpk6rFegugawjVfJj2VlT47n-"/>
+</div>
+<div>
+<h1 class="font-label-lg text-label-lg text-on-surface">Good morning, Arjun</h1>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span>NH-16, Visakhapatnam</span>
+</div>
+</div>
+</div>
+<button aria-label="Notifications" class="w-touch-target-min h-touch-target-min flex items-center justify-center text-primary rounded-full hover:bg-surface-container transition-colors duration-200 relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="absolute top-[12px] right-[12px] w-2 h-2 rounded-full bg-error"></span>
+</button>
+</header>
+<main class="px-margin-page py-stack-md flex flex-col gap-stack-lg">
+<!-- Hero Card - Emergency Action -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant card-shadow p-stack-md flex flex-col items-center text-center gap-stack-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Need Emergency Help?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Tap below to alert authorities immediately.</p>
+</div>
+<button class="w-full h-emergency-button-height bg-error text-on-error rounded-2xl flex items-center justify-center gap-stack-sm pulse-animation transition-transform active:scale-95 shadow-[0_8px_24px_rgba(186,26,26,0.3)]">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-headline-lg text-headline-lg">REPORT EMERGENCY</span>
+</button>
+</section>
+<!-- Active Emergency Card -->
+<section class="bg-error-container rounded-xl border border-error/20 p-stack-md flex flex-col gap-stack-sm relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-10">
+<span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex justify-between items-start relative z-10">
+<div class="flex items-center gap-2">
+<span class="bg-error text-on-error px-2 py-0.5 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+                        CRITICAL ACCIDENT
+                    </span>
+</div>
+<span class="font-label-sm text-label-sm text-on-error-container bg-error/10 px-2 py-0.5 rounded">ID: #9942A</span>
+</div>
+<div class="relative z-10 mt-2">
+<h3 class="font-headline-md text-headline-md text-on-error-container">Responder En Route</h3>
+<div class="flex items-center gap-2 mt-1 text-on-error-container">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+<span class="font-body-md text-body-md">Highway Patrol Unit 4</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2 pt-3 border-t border-error/20 relative z-10">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-error-container/80">Estimated Time</span>
+<span class="font-headline-md text-headline-md text-on-error-container font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[20px] animate-pulse">timer</span>
+                        6 min
+                    </span>
+</div>
+<button class="bg-error text-on-error px-4 py-2 rounded-full font-label-lg text-label-lg flex items-center gap-2 hover:bg-on-error-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">call</span>
+                    Call Responder
+                </button>
+</div>
+</section>
+<!-- Secondary Actions Grid -->
+<section class="grid grid-cols-2 gap-stack-md">
+<button class="bg-surface-container-lowest rounded-xl border border-outline-variant card-shadow p-stack-sm flex flex-col items-center justify-center gap-2 h-24 hover:bg-surface-container transition-colors">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Scan Vehicle QR</span>
+</button>
+<button class="bg-surface-container-lowest rounded-xl border border-outline-variant card-shadow p-stack-sm flex flex-col items-center justify-center gap-2 h-24 hover:bg-surface-container transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Nearby Services</span>
+</button>
+</section>
+<!-- Recent Emergencies -->
+<section class="flex flex-col gap-stack-sm">
+<div class="flex justify-between items-center px-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Reports</h3>
+<button class="font-label-lg text-label-lg text-primary hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Report Item 1 -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-3 flex gap-3 items-center hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 text-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">car_crash</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-lg text-label-lg text-on-surface">Fender Bender</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Yesterday, 14:30 • Beach Road</p>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded font-label-sm text-label-sm">Resolved</span>
+</div>
+<!-- Report Item 2 -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-3 flex gap-3 items-center hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/20 text-tertiary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">tire_repair</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-lg text-label-lg text-on-surface">Flat Tire Assist</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Oct 12, 09:15 • NH-16 By-pass</p>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded font-label-sm text-label-sm">Resolved</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 h-[56px] border-t border-outline-variant bg-surface flex justify-around items-center max-w-[600px] mx-auto px-gutter pb-safe">
+<button aria-label="Home" class="flex flex-col items-center justify-center text-primary font-bold w-full h-full scale-95 transition-transform duration-150 relative">
+<div class="w-12 h-8 rounded-full bg-primary-container absolute top-1 -z-10"></div>
+<span class="material-symbols-outlined text-on-primary-container mb-0.5 mt-1" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm text-on-surface">Home</span>
+</button>
+<button aria-label="Map" class="flex flex-col items-center justify-center text-on-surface-variant w-full h-full hover:bg-surface-container-low scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined mb-0.5" style="font-variation-settings: 'FILL' 0;">map</span>
+<span class="font-label-sm text-label-sm">Map</span>
+</button>
+<button aria-label="Responses" class="flex flex-col items-center justify-center text-on-surface-variant w-full h-full hover:bg-surface-container-low scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined mb-0.5" style="font-variation-settings: 'FILL' 0;">emergency_share</span>
+<span class="font-label-sm text-label-sm">Responses</span>
+</button>
+<button aria-label="History" class="flex flex-col items-center justify-center text-on-surface-variant w-full h-full hover:bg-surface-container-low scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined mb-0.5" style="font-variation-settings: 'FILL' 0;">history</span>
+<span class="font-label-sm text-label-sm">History</span>
+</button>
+<button aria-label="Profile" class="flex flex-col items-center justify-center text-on-surface-variant w-full h-full hover:bg-surface-container-low scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined mb-0.5" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+</body></html>

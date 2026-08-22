@@ -1,6 +1,8 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# ==============================
+# FRONTEND - React Native / Expo
+# ==============================
 
-# dependencies
+# Dependencies
 node_modules/
 
 # Expo
@@ -21,7 +23,7 @@ expo-env.d.ts
 # Metro
 .metro-health-check*
 
-# debug
+# Debug
 npm-debug.*
 yarn-debug.*
 yarn-error.*
@@ -30,13 +32,62 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
+# TypeScript
+*.tsbuildinfo
+
+# Generated native folders
+/ios
+/android
+
+
+# ==============================
+# BACKEND - Spring Boot / Maven
+# ==============================
+
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# STS / Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# VS Code
+.vscode/
+
+
+# ==============================
+# ENVIRONMENT / SECRETS
+# ==============================
+
 .env
 .env*.local
 
-# typescript
-*.tsbuildinfo
-
-# generated native folders
-/ios
-/android
+# Firebase credentials
+*firebase-adminsdk*.json
+firebase-service-account.json

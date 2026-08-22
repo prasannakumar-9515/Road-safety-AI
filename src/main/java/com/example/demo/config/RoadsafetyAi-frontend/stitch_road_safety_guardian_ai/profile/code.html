@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Profile - Safety Guardian</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "on-tertiary-fixed-variant": "#7f2b00",
+                        "tertiary": "#300b00",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-secondary-fixed": "#410002",
+                        "surface-container-highest": "#dae2fd",
+                        "on-primary-container": "#8293ba",
+                        "tertiary-container": "#521800",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "primary-container": "#1a2b4c",
+                        "primary-fixed-dim": "#b6c6f0",
+                        "surface-container-high": "#e2e7ff",
+                        "on-tertiary-container": "#f9621a",
+                        "on-secondary-fixed-variant": "#93000b",
+                        "surface-tint": "#4e5e82",
+                        "primary-fixed": "#d8e2ff",
+                        "background": "#faf8ff",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed-variant": "#364669",
+                        "outline": "#75777f",
+                        "on-secondary-container": "#fffbff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c5c6cf",
+                        "tertiary-fixed": "#ffdbce",
+                        "inverse-primary": "#b6c6f0",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "secondary": "#bb0112",
+                        "on-primary-fixed": "#071b3b",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "primary": "#031636",
+                        "inverse-surface": "#283044",
+                        "secondary-container": "#e02928",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-low": "#f2f3ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb599",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdad6",
+                        "on-surface": "#131b2e",
+                        "on-surface-variant": "#44474e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1rem",
+                        "stack-sm": "0.5rem",
+                        "margin-page": "1.25rem",
+                        "touch-target-min": "48px",
+                        "stack-lg": "1.5rem",
+                        "stack-md": "1rem",
+                        "emergency-button-height": "72px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "emergency-callout": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "emergency-callout": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased font-sans flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary font-headline-md text-headline-md w-full sticky top-0 z-50 border-b border-outline-variant transition-colors duration-200">
+<div class="flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto">
+<div class="flex items-center gap-2">
+<img alt="User Profile Photo" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small, circular avatar portrait of a modern professional male. Clean lighting, subtle background, professional yet approachable demeanor, suitable for a corporate profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPMUMG9HgoZkRrocAQYSXQMRNTx1AGPV-jMuaUxIC-m1SDWNi6kq2pLcDl-9ZxpmQ_VVNq76JiPSbZYZxWT-XAwfJq5yOE8Oow7kfZlHJ46iyFz2aeIJ1WMfKl9A7dhpgETwVSUs5aaYNuu2GhrooA80nD1SttVJfxcu-mbr_f9bIEgS7E6F5NPaWd7KkoRVjL9HX8qRuKR-qoUQqyQOHKsD-O1YHLG1ewnt6YHyyMhKAyo4LFdFyd"/>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">Safety Guardian</div>
+<button class="flex items-center justify-center w-touch-target-min h-touch-target-min text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-[600px] mx-auto px-margin-page py-stack-md pb-[80px]">
+<!-- Profile Header -->
+<section class="bg-surface rounded-xl border border-outline-variant p-stack-md mb-stack-lg shadow-sm flex items-center gap-stack-md">
+<div class="w-20 h-20 rounded-full bg-surface-container overflow-hidden shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of an Indian male, Arjun Reddy. Bright, clear lighting. Wearing a crisp button-down shirt. Clean, minimalist background. Corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeX8vu1bqbPOx3dDio_HVTgogM-k41AkgUvpAeMop-u96RPBdiBohcYbSdGxuICwOZBfOdLypwD961-A42X3ME_C_GaLyIRah0PtATX9gQTHj47i-0xclJ_eu65IT2Nlmwr_2YtDpYeuoxkBVkAdX4-TzI3HOefojqCpqT1stN8ZMIy5BsOMqsbK7Z0TvIlVPLzInbY1qUndCrFb0hFSvbnVqPhS-qq-09eMPZc0P7Ei-8_AJMXbgD"/>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Arjun Reddy</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">phone</span> +1 (555) 123-4567
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">email</span> arjun.reddy@example.com
+                </p>
+</div>
+</section>
+<!-- Menu List (Bento-style Grid for modern feel) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-sm mb-stack-lg">
+<a class="bg-surface border border-outline-variant rounded-lg p-stack-md flex items-center gap-stack-md hover:bg-surface-container transition-colors shadow-sm group" href="#">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div class="flex-grow">
+<h2 class="font-label-lg text-label-lg text-on-surface">Personal Info</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Manage your details</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+<a class="bg-surface border border-outline-variant rounded-lg p-stack-md flex items-center gap-stack-md hover:bg-surface-container transition-colors shadow-sm group" href="#">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div class="flex-grow">
+<h2 class="font-label-lg text-label-lg text-on-surface">My Vehicles</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Registered fleet</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+<a class="bg-surface border border-outline-variant rounded-lg p-stack-md flex items-center gap-stack-md hover:bg-surface-container transition-colors shadow-sm group" href="#">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">contact_emergency</span>
+</div>
+<div class="flex-grow">
+<h2 class="font-label-lg text-label-lg text-on-surface">Emergency Contacts</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">ICE numbers</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+<a class="bg-surface border border-outline-variant rounded-lg p-stack-md flex items-center gap-stack-md hover:bg-surface-container transition-colors shadow-sm group" href="#">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div class="flex-grow">
+<h2 class="font-label-lg text-label-lg text-on-surface">Language</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">English (US)</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+<a class="bg-surface border border-outline-variant rounded-lg p-stack-md flex items-center gap-stack-md hover:bg-surface-container transition-colors shadow-sm group" href="#">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div class="flex-grow">
+<h2 class="font-label-lg text-label-lg text-on-surface">Notifications</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Alert preferences</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+<a class="bg-surface border border-outline-variant rounded-lg p-stack-md flex items-center gap-stack-md hover:bg-surface-container transition-colors shadow-sm group" href="#">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<div class="flex-grow">
+<h2 class="font-label-lg text-label-lg text-on-surface">Privacy &amp; Permissions</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Location &amp; data</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+<a class="bg-surface border border-outline-variant rounded-lg p-stack-md flex items-center gap-stack-md hover:bg-surface-container transition-colors shadow-sm group" href="#">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div class="flex-grow">
+<h2 class="font-label-lg text-label-lg text-on-surface">Security</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Password &amp; 2FA</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+<a class="bg-surface border border-outline-variant rounded-lg p-stack-md flex items-center gap-stack-md hover:bg-surface-container transition-colors shadow-sm group" href="#">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div class="flex-grow">
+<h2 class="font-label-lg text-label-lg text-on-surface">About</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">App info &amp; terms</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+</div>
+<!-- Logout Action -->
+<div class="mt-stack-lg">
+<button class="w-full h-touch-target-min bg-surface border border-error text-error rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-error-container transition-colors">
+<span class="material-symbols-outlined">logout</span>
+                Log Out
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 h-[56px] border-t border-outline-variant bg-surface md:hidden shadow-lg transition-transform duration-150">
+<div class="flex justify-around items-center w-full max-w-[600px] mx-auto px-gutter h-full">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors w-full h-full" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors w-full h-full" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-sm text-label-sm mt-1">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors w-full h-full" href="#">
+<span class="material-symbols-outlined">emergency_share</span>
+<span class="font-label-sm text-label-sm mt-1">Responses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors w-full h-full" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-sm text-label-sm mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:bg-surface-container-low transition-colors w-full h-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

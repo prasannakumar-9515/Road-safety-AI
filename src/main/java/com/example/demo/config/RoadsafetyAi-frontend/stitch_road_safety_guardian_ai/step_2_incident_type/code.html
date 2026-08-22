@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Road Safety Guardian AI - Incident Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb599",
+                        "tertiary-container": "#521800",
+                        "primary": "#031636",
+                        "on-secondary-fixed": "#410002",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#071b3b",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c5c6cf",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-tertiary-fixed-variant": "#7f2b00",
+                        "on-primary-fixed-variant": "#364669",
+                        "primary-fixed-dim": "#b6c6f0",
+                        "tertiary": "#300b00",
+                        "surface": "#faf8ff",
+                        "secondary": "#bb0112",
+                        "on-secondary-fixed-variant": "#93000b",
+                        "surface-container": "#eaedff",
+                        "surface-tint": "#4e5e82",
+                        "primary-container": "#1a2b4c",
+                        "background": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "secondary-fixed": "#ffdad6",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#44474e",
+                        "secondary-container": "#e02928",
+                        "outline": "#75777f",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "primary-fixed": "#d8e2ff",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-container": "#8293ba",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-variant": "#dae2fd",
+                        "on-tertiary-container": "#f9621a",
+                        "inverse-surface": "#283044",
+                        "on-surface": "#131b2e",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-bright": "#faf8ff",
+                        "inverse-primary": "#b6c6f0",
+                        "surface-container-low": "#f2f3ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1rem",
+                        "emergency-button-height": "72px",
+                        "touch-target-min": "48px",
+                        "stack-sm": "0.5rem",
+                        "margin-page": "1.25rem",
+                        "stack-md": "1rem",
+                        "stack-lg": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "emergency-callout": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "emergency-callout": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center">
+<div class="w-full max-w-[600px] flex flex-col min-h-screen relative shadow-lg bg-surface">
+<!-- TopAppBar (Transactional Variant - Minimal for Stepper) -->
+<header class="flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto bg-surface border-b border-outline-variant pt-2 pb-2">
+<button class="text-on-surface-variant flex items-center justify-center w-touch-target-min h-touch-target-min hover:bg-surface-container rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex-1 flex justify-center items-center">
+<div class="flex items-center gap-2">
+<div class="w-8 h-1 bg-primary rounded-full"></div>
+<div class="w-8 h-1 bg-primary rounded-full animate-pulse"></div>
+<div class="w-8 h-1 bg-outline-variant rounded-full"></div>
+<div class="w-8 h-1 bg-outline-variant rounded-full"></div>
+</div>
+</div>
+<div class="w-touch-target-min h-touch-target-min"></div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin-page py-stack-lg overflow-y-auto pb-32">
+<div class="mb-stack-lg">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-stack-sm">What happened?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Select one or more incident types.</p>
+</div>
+<!-- Incident Grid -->
+<div class="grid grid-cols-2 gap-stack-md">
+<!-- Accident (Selected) -->
+<button aria-pressed="true" class="relative bg-surface-container-high border-2 border-primary rounded-xl p-stack-md flex flex-col items-center justify-center gap-stack-sm aspect-square shadow-sm transition-transform active:scale-95">
+<div class="absolute top-2 right-2 text-primary">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary mb-2">
+<span class="material-symbols-outlined text-4xl">car_crash</span>
+</div>
+<span class="font-label-lg text-label-lg text-primary text-center">ACCIDENT</span>
+</button>
+<!-- Fire -->
+<button aria-pressed="false" class="relative bg-surface border border-outline-variant rounded-xl p-stack-md flex flex-col items-center justify-center gap-stack-sm aspect-square shadow-sm transition-transform active:scale-95">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-4xl">local_fire_department</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface text-center">FIRE</span>
+</button>
+<!-- Medical Emergency -->
+<button aria-pressed="false" class="relative bg-surface border border-outline-variant rounded-xl p-stack-md flex flex-col items-center justify-center gap-stack-sm aspect-square shadow-sm transition-transform active:scale-95">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-4xl">medical_services</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface text-center">MEDICAL EMERGENCY</span>
+</button>
+<!-- Vehicle Breakdown (Selected) -->
+<button aria-pressed="true" class="relative bg-surface-container-high border-2 border-primary rounded-xl p-stack-md flex flex-col items-center justify-center gap-stack-sm aspect-square shadow-sm transition-transform active:scale-95">
+<div class="absolute top-2 right-2 text-primary">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary mb-2">
+<span class="material-symbols-outlined text-4xl">car_repair</span>
+</div>
+<span class="font-label-lg text-label-lg text-primary text-center">VEHICLE BREAKDOWN</span>
+</button>
+<!-- Road Hazard -->
+<button aria-pressed="false" class="relative bg-surface border border-outline-variant rounded-xl p-stack-md flex flex-col items-center justify-center gap-stack-sm aspect-square shadow-sm transition-transform active:scale-95">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-4xl">warning</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface text-center">ROAD HAZARD</span>
+</button>
+<!-- Theft -->
+<button aria-pressed="false" class="relative bg-surface border border-outline-variant rounded-xl p-stack-md flex flex-col items-center justify-center gap-stack-sm aspect-square shadow-sm transition-transform active:scale-95">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-4xl">directions_run</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface text-center">THEFT</span>
+</button>
+</div>
+</main>
+<!-- Sticky Bottom Action -->
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-center bg-surface border-t border-outline-variant p-margin-page pb-[env(safe-area-inset-bottom,20px)] shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<div class="w-full max-w-[600px] mx-auto">
+<button class="w-full h-emergency-button-height bg-primary text-on-primary font-headline-lg text-headline-lg rounded-full flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.1)] transition-transform active:scale-95">
+<span>CONTINUE (2 selected)</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Emergency Evidence - Safety Guardian</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb599",
+                        "tertiary-container": "#521800",
+                        "primary": "#031636",
+                        "on-secondary-fixed": "#410002",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#071b3b",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c5c6cf",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-tertiary-fixed-variant": "#7f2b00",
+                        "on-primary-fixed-variant": "#364669",
+                        "primary-fixed-dim": "#b6c6f0",
+                        "tertiary": "#300b00",
+                        "surface": "#faf8ff",
+                        "secondary": "#bb0112",
+                        "on-secondary-fixed-variant": "#93000b",
+                        "surface-container": "#eaedff",
+                        "surface-tint": "#4e5e82",
+                        "primary-container": "#1a2b4c",
+                        "background": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "secondary-fixed": "#ffdad6",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#44474e",
+                        "secondary-container": "#e02928",
+                        "outline": "#75777f",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "primary-fixed": "#d8e2ff",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-container": "#8293ba",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-variant": "#dae2fd",
+                        "on-tertiary-container": "#f9621a",
+                        "inverse-surface": "#283044",
+                        "on-surface": "#131b2e",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-bright": "#faf8ff",
+                        "inverse-primary": "#b6c6f0",
+                        "surface-container-low": "#f2f3ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1rem",
+                        "emergency-button-height": "72px",
+                        "touch-target-min": "48px",
+                        "stack-sm": "0.5rem",
+                        "margin-page": "1.25rem",
+                        "stack-md": "1rem",
+                        "stack-lg": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "emergency-callout": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "emergency-callout": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-surface text-on-surface font-body-lg min-h-screen flex flex-col items-center justify-start pb-[100px]">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-background text-primary dark:text-primary-fixed font-headline-md text-headline-md font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed docked full-width top-0 border-b border-outline-variant dark:border-outline flat no shadows hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors duration-200 flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto z-40 sticky">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A small, professional user avatar portrait of an individual in front of a neutral gray background. The lighting is soft and studio-quality. The image is cropped in a tight circle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByJt6u1KyV3GZZ9uldz3nSZfQplAHXlYkvjy0JjOxVgefpoFCTc5r_k45nKmZO_LPJe8WOQCORGnjx5kFAsdkszIHZY7JiLSubSG7p-Sc9RVf04WuwX6a3_8uuuaOOIb4I5GFO-IyvG6uyhjkWqgYSIiTxD6itJ81M_YFAyJeqFEwKSWZSNPilceN0d3v1knhUpkmgmIrxWhpwOxF6smt7GM26U7sOCgSGKCMX9y3Jk-Wdmfd1dGfK"/>
+<span class="font-bold tracking-tight">Safety Guardian</span>
+</div>
+<button class="flex items-center justify-center w-touch-target-min h-touch-target-min rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="w-full max-w-[600px] px-margin-page py-stack-md flex-1 flex flex-col gap-stack-lg">
+<!-- Stepper -->
+<div class="w-full">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Step 3 of 4</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Evidence</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-primary w-1/4"></div>
+<div class="h-full bg-primary w-1/4 ml-[2px]"></div>
+<div class="h-full bg-primary w-1/4 ml-[2px] relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full shadow-[0_0_0_4px_rgba(3,22,54,0.2)] animate-pulse"></div>
+</div>
+<div class="h-full bg-surface-container-high w-1/4 ml-[2px]"></div>
+</div>
+</div>
+<section class="flex flex-col gap-stack-sm">
+<h1 class="font-headline-xl text-headline-xl text-primary">Add Emergency Evidence</h1>
+<div class="bg-error-container text-on-error-container p-4 rounded-lg flex gap-3 items-start border border-secondary-fixed-dim shadow-sm">
+<span class="material-symbols-outlined mt-0.5" style="font-variation-settings: 'FILL' 1;">warning</span>
+<p class="font-body-md text-body-md">Capture what you can safely. Do not put yourself at risk.</p>
+</div>
+</section>
+<section class="grid grid-cols-2 gap-stack-md">
+<!-- Action Buttons -->
+<button class="bg-surface text-primary border-2 border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all duration-200 rounded-xl h-32 flex flex-col items-center justify-center gap-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<span class="material-symbols-outlined text-[32px]">photo_camera</span>
+<span class="font-label-lg text-label-lg uppercase">Take Photo</span>
+</button>
+<button class="bg-surface text-primary border-2 border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all duration-200 rounded-xl h-32 flex flex-col items-center justify-center gap-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<span class="material-symbols-outlined text-[32px]">videocam</span>
+<span class="font-label-lg text-label-lg uppercase">Record Video</span>
+</button>
+<button class="bg-surface text-primary border-2 border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all duration-200 rounded-xl h-32 flex flex-col items-center justify-center gap-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<span class="material-symbols-outlined text-[32px]">mic</span>
+<span class="font-label-lg text-label-lg uppercase">Record Voice</span>
+</button>
+<button class="bg-surface text-primary border-2 border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all duration-200 rounded-xl h-32 flex flex-col items-center justify-center gap-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<span class="material-symbols-outlined text-[32px]">upload_file</span>
+<span class="font-label-lg text-label-lg text-center leading-tight uppercase">Upload<br/>From Device</span>
+</button>
+</section>
+<!-- Uploading State Card -->
+<section class="mt-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">Processing Evidence</h2>
+<div class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-md flex items-center justify-center text-primary relative overflow-hidden">
+<span class="material-symbols-outlined">videocam</span>
+<div class="absolute bottom-0 left-0 w-full bg-primary/20 h-full origin-bottom scale-y-[0.68]"></div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-lg text-label-lg text-primary">Video uploading...</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">68%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[68%] rounded-full transition-all duration-500 ease-out"></div>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors p-2 rounded-full hover:bg-error-container">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Action -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md border-t border-outline-variant py-4 px-margin-page flex justify-center shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<div class="w-full max-w-[600px]">
+<button class="w-full h-emergency-button-height bg-primary text-on-primary rounded-xl font-headline-md text-headline-md shadow-[0_8px_24px_rgba(3,22,54,0.1)] hover:bg-primary-container transition-colors duration-200 active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-primary-fixed flex items-center justify-center gap-2">
+                CONTINUE
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

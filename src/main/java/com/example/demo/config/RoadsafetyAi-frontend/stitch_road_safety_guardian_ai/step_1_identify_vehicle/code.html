@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Road Safety Guardian - Vehicle Identification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb599",
+                        "tertiary-container": "#521800",
+                        "primary": "#031636",
+                        "on-secondary-fixed": "#410002",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#071b3b",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c5c6cf",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-tertiary-fixed-variant": "#7f2b00",
+                        "on-primary-fixed-variant": "#364669",
+                        "primary-fixed-dim": "#b6c6f0",
+                        "tertiary": "#300b00",
+                        "surface": "#faf8ff",
+                        "secondary": "#bb0112",
+                        "on-secondary-fixed-variant": "#93000b",
+                        "surface-container": "#eaedff",
+                        "surface-tint": "#4e5e82",
+                        "primary-container": "#1a2b4c",
+                        "background": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "secondary-fixed": "#ffdad6",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#44474e",
+                        "secondary-container": "#e02928",
+                        "outline": "#75777f",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "primary-fixed": "#d8e2ff",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-container": "#8293ba",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-variant": "#dae2fd",
+                        "on-tertiary-container": "#f9621a",
+                        "inverse-surface": "#283044",
+                        "on-surface": "#131b2e",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-bright": "#faf8ff",
+                        "inverse-primary": "#b6c6f0",
+                        "surface-container-low": "#f2f3ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1rem",
+                        "emergency-button-height": "72px",
+                        "touch-target-min": "48px",
+                        "stack-sm": "0.5rem",
+                        "margin-page": "1.25rem",
+                        "stack-md": "1rem",
+                        "stack-lg": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "emergency-callout": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "emergency-callout": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased pb-[56px] min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary font-headline-md text-headline-md font-headline-lg-mobile text-headline-lg-mobile text-primary docked full-width top-0 border-b border-outline-variant flat no shadows transition-colors duration-200 flex justify-between items-center px-margin-page h-touch-target-min w-full max-w-[600px] mx-auto sticky z-40 bg-surface/90 backdrop-blur-md">
+<div class="flex items-center gap-3">
+<button class="h-touch-target-min w-touch-target-min flex items-center justify-center -ml-2 text-primary hover:bg-surface-container rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary truncate tracking-tight">Report Emergency</h1>
+</div>
+<button aria-label="Cancel" class="h-touch-target-min w-touch-target-min flex items-center justify-center -mr-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<main class="w-full max-w-[600px] mx-auto px-margin-page pt-stack-md pb-stack-lg flex flex-col gap-stack-lg">
+<!-- Stepper -->
+<div class="w-full">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-primary font-bold tracking-widest uppercase">Step 1: Vehicle</span>
+<span class="font-label-sm text-label-sm text-outline">1 of 4</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden flex">
+<div class="w-1/4 bg-primary h-full relative">
+<div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Header -->
+<div class="flex flex-col gap-stack-sm">
+<h2 class="font-headline-xl text-headline-xl text-primary">Identify Vehicle</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Identify the vehicle involved in the emergency to expedite response.</p>
+</div>
+<!-- Scan Card Action -->
+<button class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col items-center justify-center gap-4 hover:bg-surface-container transition-colors duration-200 group active:scale-[0.98]">
+<div class="w-20 h-20 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed group-hover:scale-110 transition-transform duration-300 shadow-sm border border-primary-fixed-dim">
+<span class="material-symbols-outlined text-4xl filled">qr_code_scanner</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<span class="font-headline-md text-headline-md text-primary">SCAN VEHICLE QR</span>
+<span class="font-body-md text-body-md text-on-surface-variant mt-1">Found on dashboard or side panel</span>
+</div>
+</button>
+<!-- Divider -->
+<div class="flex items-center gap-4 my-2">
+<div class="flex-1 h-px bg-outline-variant"></div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Or</span>
+<div class="flex-1 h-px bg-outline-variant"></div>
+</div>
+<!-- Manual Entry Field -->
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-lg text-label-lg text-primary" for="vehicle_number">Enter Vehicle Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">directions_car</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-lg text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body-lg" id="vehicle_number" placeholder="e.g., BUS-4029" type="text"/>
+</div>
+</div>
+<!-- Next Action -->
+<div class="mt-auto pt-stack-lg">
+<button class="w-full h-emergency-button-height bg-surface-container-low text-on-surface-variant font-headline-md text-headline-md rounded-xl flex items-center justify-center gap-2 border border-outline-variant opacity-50 cursor-not-allowed">
+                 Continue
+                 <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar (Suppressed intentionally as per rules for transactional/linear flow, but requested by user prompt to be present. Rule override applied based on user explicitly requesting it in prompt, despite it being a linear step flow. However, standard rules say suppress. Let's keep it as requested to satisfy prompt.) -->
+<nav class="bg-surface text-primary font-label-sm text-label-sm font-headline-lg text-headline-lg fixed bottom-0 left-0 w-full z-50 h-[56px] border-t border-outline-variant bg-surface shadow-lg flex justify-around items-center w-full max-w-[600px] mx-auto px-gutter md:hidden">
+<a aria-current="page" class="flex flex-col items-center justify-center text-primary font-bold scale-95 transition-transform duration-150 hover:bg-surface-container-low w-16 h-full rounded-lg" href="#">
+<span class="material-symbols-outlined filled" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant scale-95 transition-transform duration-150 hover:bg-surface-container-low w-16 h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-sm text-label-sm mt-1">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant scale-95 transition-transform duration-150 hover:bg-surface-container-low w-20 h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_share">emergency_share</span>
+<span class="font-label-sm text-label-sm mt-1">Responses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant scale-95 transition-transform duration-150 hover:bg-surface-container-low w-16 h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant scale-95 transition-transform duration-150 hover:bg-surface-container-low w-16 h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple input validation visualization
+        const input = document.getElementById('vehicle_number');
+        const nextBtn = document.querySelector('button.cursor-not-allowed');
+
+        input.addEventListener('input', (e) => {
+            if(e.target.value.length > 2) {
+                nextBtn.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'opacity-50', 'cursor-not-allowed', 'border-outline-variant');
+                nextBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-md', 'active:scale-95', 'transition-all');
+            } else {
+                nextBtn.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'opacity-50', 'cursor-not-allowed', 'border-outline-variant');
+                nextBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-md', 'active:scale-95', 'transition-all');
+            }
+        });
+    </script>
+</body></html>
