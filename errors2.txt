@@ -1,0 +1,2 @@
+App.tsx(38,11): error TS2339: Property 'isAuthenticated' does not exist on type 'AuthContextType'.
+App.tsx(38,34): error TS2339: Property 'loadingRestoration' does not exist on type 'AuthContextType'.
